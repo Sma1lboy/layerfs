@@ -1,0 +1,30 @@
+{"op": "git clone (10k files)", "s": 8.16, "load": 3.4, "target": "nfs", "round": 0}
+{"op": "git status 1st", "s": 0.18, "load": 3.4, "target": "nfs", "round": 0}
+{"op": "git status hot", "s": 0.07, "load": 3.4, "target": "nfs", "round": 0}
+{"op": "bun install (104k)", "s": 43.1, "load": 6.5, "target": "nfs", "round": 0}
+{"op": "git status after", "s": 0.31, "load": 6.5, "target": "nfs", "round": 0}
+{"op": "git clone (10k files)", "s": 5.59, "load": 6.0, "target": "fresh", "round": 0}
+{"op": "git status 1st", "s": 0.39, "load": 6.0, "target": "fresh", "round": 0}
+{"op": "git status hot", "s": 0.06, "load": 6.0, "target": "fresh", "round": 0}
+{"op": "bun install (104k)", "s": 36.44, "load": 8.8, "target": "fresh", "round": 0}
+{"op": "git status after", "s": 0.26, "load": 8.8, "target": "fresh", "round": 0}
+{"op": "git clone (10k files)", "s": 5.64, "load": 7.8, "target": "fresh", "round": 1}
+{"op": "git status 1st", "s": 0.23, "load": 7.8, "target": "fresh", "round": 1}
+{"op": "git status hot", "s": 0.16, "load": 7.8, "target": "fresh", "round": 1}
+{"op": "bun install (104k)", "s": 40.77, "load": 9.0, "target": "fresh", "round": 1}
+{"op": "git status after", "s": 0.41, "load": 9.0, "target": "fresh", "round": 1}
+{"op": "git clone (10k files)", "s": 8.02, "load": 8.1, "target": "nfs", "round": 1}
+{"op": "git status 1st", "s": 0.24, "load": 8.1, "target": "nfs", "round": 1}
+{"op": "git status hot", "s": 0.14, "load": 8.1, "target": "nfs", "round": 1}
+{"op": "bun install (104k)", "s": 40.38, "load": 9.1, "target": "nfs", "round": 1}
+{"op": "git status after", "s": 0.44, "load": 9.1, "target": "nfs", "round": 1}
+{"op": "git clone (10k files)", "s": 8.01, "load": 8.1, "target": "nfs", "round": 2}
+{"op": "git status 1st", "s": 0.3, "load": 8.1, "target": "nfs", "round": 2}
+{"op": "git status hot", "s": 0.19, "load": 7.5, "target": "nfs", "round": 2}
+{"op": "bun install (104k)", "s": 41.57, "load": 8.8, "target": "nfs", "round": 2}
+{"op": "git status after", "s": 0.52, "load": 8.8, "target": "nfs", "round": 2}
+{"op": "git clone (10k files)", "s": 5.68, "load": 7.8, "target": "fresh", "round": 2}
+{"op": "git status 1st", "s": 0.13, "load": 7.8, "target": "fresh", "round": 2}
+{"op": "git status hot", "s": 0.07, "load": 7.8, "target": "fresh", "round": 2}
+{"op": "bun install (104k)", "s": 34.43, "load": 8.1, "target": "fresh", "round": 2}
+{"op": "git status after", "s": 0.3, "load": 8.0, "target": "fresh", "round": 2}

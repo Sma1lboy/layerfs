@@ -1,0 +1,216 @@
+diff --git a/engine/crates/layerfs-nfs/src/kernel/mutation.rs b/engine/crates/layerfs-nfs/src/kernel/mutation.rs
+index 1705c36bc..8f5db6e23 100644
+--- a/engine/crates/layerfs-nfs/src/kernel/mutation.rs
++++ b/engine/crates/layerfs-nfs/src/kernel/mutation.rs
+@@ -291,6 +291,8 @@ impl Kernel {
+         // ordinary one (UNCHECKED opens it, GUARDED and EXCLUSIVE find it
+         // taken) and never makes a companion that would shadow it.
+         let checked = match self.kept_name(parent, name)? {
++            Kept::Companion if trial_refuse() => return Err(Status::Access),
++            Kept::Companion if trial_fresh_take(parent, name) => return Err(Status::Access),
+             Kept::Companion => return self.companion_create(parent, name, how, tickets),
+             Kept::Workspace => PathName::from_bytes(name).map_err(|_| Status::Inval)?,
+             Kept::Ordinary => self.checked(name, true)?,
+@@ -327,6 +329,9 @@ impl Kernel {
+             tickets,
+             |_| Ok(MutationInput::Named(create::create(parent, checked, mode))),
+         );
++        if created.is_ok() {
++            trial_fresh_put(parent, name);
++        }
+         let (stat, file, directory) = match (created, how) {
+             (Ok(published), _) => (
+                 published.stat.ok_or(Status::ServerFault)?,
+@@ -841,3 +846,44 @@ impl Kernel {
+         }
+     }
+ }
++
++/// FSKit trial only: what would creates cost without the `._` companions?
++fn trial_refuse() -> bool {
++    static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
++    *ON.get_or_init(|| std::env::var_os("LAYERFS_TRIAL_NOAD").is_some())
++}
++
++/// FSKit trial only (`LAYERFS_TRIAL_FRESH`): a file this export just created
++/// refuses the first two `._` CREATEs, which are macOS setting
++/// `com.apple.provenance` inside the same open(2); later ones are served.
++type Fresh = std::collections::HashMap<(u64, Vec<u8>), (u8, std::time::Instant)>;
++static FRESH: std::sync::OnceLock<Option<std::sync::Mutex<Fresh>>> = std::sync::OnceLock::new();
++fn trial_fresh() -> Option<std::sync::MutexGuard<'static, Fresh>> {
++    FRESH
++        .get_or_init(|| std::env::var_os("LAYERFS_TRIAL_FRESH").map(|_| Default::default()))
++        .as_ref()
++        .map(|m| m.lock().unwrap())
++}
++fn trial_fresh_put(parent: u64, name: &[u8]) {
++    if let Some(mut fresh) = trial_fresh() {
++        if fresh.len() > 4096 {
++            fresh.retain(|_, (_, at)| at.elapsed().as_millis() < 1000);
++        }
++        fresh.insert((parent, name.to_vec()), (2, std::time::Instant::now()));
++    }
++}
++fn trial_fresh_take(parent: u64, companion: &[u8]) -> bool {
++    let Some(mut fresh) = trial_fresh() else {
++        return false;
++    };
++    let key = (parent, companion[2..].to_vec());
++    let Some((left, at)) = fresh.get_mut(&key) else {
++        return false;
++    };
++    let refuse = at.elapsed().as_millis() < 1000;
++    *left -= 1;
++    if *left == 0 || !refuse {
++        fresh.remove(&key);
++    }
++    refuse
++}
+diff --git a/engine/crates/layerfs-nfs/src/server.rs b/engine/crates/layerfs-nfs/src/server.rs
+index 0f78493d4..232b04e15 100644
+--- a/engine/crates/layerfs-nfs/src/server.rs
++++ b/engine/crates/layerfs-nfs/src/server.rs
+@@ -257,6 +257,7 @@ impl Server {
+             joined: AtomicBool::new(false),
+             connections: Mutex::default(),
+         });
++        trial_unix(address.port(), &shared);
+         let accepting = shared.clone();
+         let accept = thread::Builder::new()
+             .name("layerfs-nfs-accept".into())
+@@ -457,6 +458,10 @@ fn names_export(shared: &Shared, record: &[u8]) -> bool {
+     }
+ }
+ fn connection(mut stream: TcpStream, shared: &Shared, standing: &Standing) {
++    let workers = std::env::var("LAYERFS_TRIAL_PAR").ok().and_then(|n| n.parse().ok());
++    if let Some(workers) = workers {
++        return trial_parallel(stream, shared, standing, workers);
++    }
+     let mut records = rpc::Records::new();
+     let mut named = false;
+     while let Ok(Some(record)) = records.read(&mut stream) {
+@@ -471,14 +476,18 @@ fn connection(mut stream: TcpStream, shared: &Shared, standing: &Standing) {
+             named = true;
+         }
+         let mut tickets = Tickets::default();
++        let arrived = Instant::now();
+         let Some(reply) = answer(shared, &record, &mut tickets) else {
+             tickets.replied(&shared.kernel);
+             continue;
+         };
+         // The single reply attempt, then the release of every ticket it
+         // owed, whether or not the reply reached the client.
++        let answered = Instant::now();
+         let sent = rpc::write_record(&mut stream, &reply);
++        let written = Instant::now();
+         tickets.replied(&shared.kernel);
++        trial::log(arrived, answered, written, &record, &reply);
+         if sent.is_err() {
+             return;
+         }
+@@ -538,3 +547,105 @@ fn answer(shared: &Shared, record: &[u8], tickets: &mut Tickets) -> Option<Vec<u
+         .charge(call.program, call.procedure, started);
+     Some(reply)
+ }
++
++/// FSKit trial only: one line per call when the trace file existed at start.
++mod trial {
++    use std::io::Write;
++    use std::sync::{Mutex, OnceLock};
++    use std::time::Instant;
++    type Sink = Option<(Instant, Mutex<std::io::BufWriter<std::fs::File>>)>;
++    static SINK: OnceLock<Sink> = OnceLock::new();
++    pub fn log(arrived: Instant, answered: Instant, written: Instant, record: &[u8], reply: &[u8]) {
++        let sink = SINK.get_or_init(|| {
++            std::fs::OpenOptions::new()
++                .append(true)
++                .open("/tmp/fskit-trial/out/trace.txt")
++                .ok()
++                .map(|f| (Instant::now(), Mutex::new(std::io::BufWriter::new(f))))
++        });
++        let Some((zero, file)) = sink else { return };
++        let end = Instant::now();
++        let ns = |t: Instant| t.saturating_duration_since(*zero).as_nanos();
++        let word = |at: usize| {
++            record.get(at..at + 4).map_or(0, |b| u32::from_be_bytes(b.try_into().unwrap()))
++        };
++        // xid call rpcvers prog vers proc | cred flavor len body | verf flavor len
++        let (prog, proc_) = (word(12), word(20));
++        let cred = word(28) as usize;
++        let body = 32 + cred.div_ceil(4) * 4 + 8;
++        let mut name = String::new();
++        if matches!(proc_, 3 | 8..=10 | 12 | 13) {
++            let at = body + 4 + (word(body) as usize).div_ceil(4) * 4;
++            let n = word(at) as usize;
++            name = String::from_utf8_lossy(record.get(at + 4..at + 4 + n).unwrap_or_default()).into();
++        }
++        let serial = record.get(body + 13..body + 21).map_or(0, |b| u64::from_be_bytes(b.try_into().unwrap()));
++        let status = reply.get(24..28).map_or(0, |b| u32::from_be_bytes(b.try_into().unwrap()));
++        let mut f = file.lock().unwrap();
++        let _ = writeln!(f, "{} {} {} {} {} {} {} {} {} {}", ns(arrived), ns(answered), ns(written), ns(end), prog, proc_, status, record.len(), serial, name);
++        let _ = f.flush();
++    }
++}
++
++/// FSKit trial only: also serve `/tmp/fskit-trial/out/s<port>` (AF_UNIX).
++fn trial_unix(port: u16, shared: &Arc<Shared>) {
++    if std::env::var_os("LAYERFS_TRIAL_UNIX").is_none() {
++        return;
++    }
++    let path = format!("/tmp/fskit-trial/out/s{port}");
++    let _ = std::fs::remove_file(&path);
++    let listener = std::os::unix::net::UnixListener::bind(&path).expect("trial socket");
++    let shared = shared.clone();
++    thread::spawn(move || {
++        for stream in listener.incoming().flatten() {
++            let stream = TcpStream::from(std::os::fd::OwnedFd::from(stream));
++            let shared = shared.clone();
++            thread::spawn(move || connection(stream, &shared, &Standing::default()));
++        }
++    });
++}
++
++/// FSKit trial only: one reader, `workers` answering threads, replies in the
++/// order they are ready. Tickets are still released after their own reply.
++fn trial_parallel(mut stream: TcpStream, shared: &Shared, standing: &Standing, workers: usize) {
++    let Ok(writer) = stream.try_clone().map(Mutex::new) else {
++        return;
++    };
++    let (send, receive) = std::sync::mpsc::sync_channel::<Vec<u8>>(256);
++    let receive = Mutex::new(receive);
++    thread::scope(|scope| {
++        for _ in 0..workers {
++            scope.spawn(|| loop {
++                let next = receive.lock().unwrap().recv();
++                let Ok(record) = next else { return };
++                let mut tickets = Tickets::default();
++                let arrived = Instant::now();
++                let reply = answer(shared, &record, &mut tickets);
++                let answered = Instant::now();
++                if let Some(reply) = &reply {
++                    drop(rpc::write_record(&mut *writer.lock().unwrap(), reply));
++                }
++                let written = Instant::now();
++                tickets.replied(&shared.kernel);
++                trial::log(arrived, answered, written, &record, reply.as_deref().unwrap_or(&[]));
++            });
++        }
++        let mut records = rpc::Records::new();
++        let mut named = false;
++        while let Ok(Some(record)) = records.read(&mut stream) {
++            if shared.stopping.load(Ordering::Acquire) || standing.ended() {
++                break;
++            }
++            if !named && names_export(shared, &record) {
++                if !standing.leave_new(Standing::NAMED) {
++                    break;
++                }
++                named = true;
++            }
++            if send.send(record).is_err() {
++                break;
++            }
++        }
++        drop(send);
++    });
++}

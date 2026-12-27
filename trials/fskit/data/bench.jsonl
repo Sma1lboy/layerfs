@@ -1,0 +1,268 @@
+{"op": "create", "threads": 1, "ms": 630.4, "us": [44.3, 6.1, 12.5], "target": "apfs", "round": 0, "n": 10000, "cache": "-", "load": 5.7}
+{"op": "create", "threads": 8, "ms": 333.6, "us": [130.8, 71.3, 61.9], "target": "apfs", "round": 0, "n": 10000, "cache": "-", "load": 5.7}
+{"op": "stat", "threads": 1, "ms": 19.6, "us": [1.9, 0.0, 0.0], "target": "apfs", "round": 0, "n": 10000, "cache": "hot", "load": 5.7}
+{"op": "read", "threads": 1, "ms": 146.7, "us": [13.1, 1.0, 0.4], "target": "apfs", "round": 0, "n": 10000, "cache": "hot", "load": 5.7}
+{"op": "seqwrite", "ms": 191.6, "MiBps": 5345, "target": "apfs", "round": 0, "n": 10000, "cache": "-", "load": 5.7}
+{"op": "seqread", "ms": 57.2, "MiBps": 17888, "target": "apfs", "round": 0, "n": 10000, "cache": "hot", "load": 5.7}
+{"op": "unlink", "threads": 1, "ms": 438.2, "us": [43.7, 0.0, 0.0], "target": "apfs", "round": 0, "n": 10000, "cache": "-", "load": 5.7}
+{"op": "create", "threads": 1, "ms": 5764.8, "us": [470.6, 16.4, 89.0], "target": "nfs", "round": 0, "n": 10000, "cache": "-", "load": 5.5}
+{"op": "create", "threads": 8, "ms": 1738.9, "us": [1157.8, 38.8, 191.3], "target": "nfs", "round": 0, "n": 10000, "cache": "-", "load": 6.1}
+{"op": "stat", "threads": 1, "ms": 24.0, "us": [2.3, 0.0, 0.0], "target": "nfs", "round": 0, "n": 10000, "cache": "hot", "load": 6.1}
+{"op": "read", "threads": 1, "ms": 465.3, "us": [43.8, 1.6, 0.8], "target": "nfs", "round": 0, "n": 10000, "cache": "hot", "load": 6.1}
+{"op": "seqwrite", "ms": 1368.6, "MiBps": 748, "target": "nfs", "round": 0, "n": 10000, "cache": "-", "load": 6.1}
+{"op": "seqread", "ms": 57.2, "MiBps": 17899, "target": "nfs", "round": 0, "n": 10000, "cache": "hot", "load": 6.1}
+{"op": "stat", "threads": 1, "ms": 347.3, "us": [34.5, 0.0, 0.0], "target": "nfs", "round": 0, "n": 10000, "cache": "cold", "load": 6.1}
+{"op": "read", "threads": 1, "ms": 1533.1, "us": [76.2, 75.7, 1.2], "target": "nfs", "round": 0, "n": 10000, "cache": "cold", "load": 6.1}
+{"op": "seqread", "ms": 236.8, "MiBps": 4324, "target": "nfs", "round": 0, "n": 10000, "cache": "cold", "load": 6.1}
+{"op": "unlink", "threads": 1, "ms": 2379.7, "us": [237.6, 0.0, 0.0], "target": "nfs", "round": 0, "n": 10000, "cache": "-", "load": 6.1}
+{"op": "create", "threads": 1, "ms": 5785.1, "us": [474.1, 16.7, 87.2], "target": "trace", "round": 0, "n": 10000, "cache": "-", "load": 6.0}
+{"op": "create", "threads": 8, "ms": 2734.1, "us": [1820.5, 41.6, 320.4], "target": "trace", "round": 0, "n": 10000, "cache": "-", "load": 6.5}
+{"op": "stat", "threads": 1, "ms": 23.9, "us": [2.3, 0.0, 0.0], "target": "trace", "round": 0, "n": 10000, "cache": "hot", "load": 6.5}
+{"op": "read", "threads": 1, "ms": 508.4, "us": [48.1, 1.6, 0.9], "target": "trace", "round": 0, "n": 10000, "cache": "hot", "load": 6.5}
+{"op": "seqwrite", "ms": 1435.3, "MiBps": 713, "target": "trace", "round": 0, "n": 10000, "cache": "-", "load": 6.5}
+{"op": "seqread", "ms": 60.5, "MiBps": 16927, "target": "trace", "round": 0, "n": 10000, "cache": "hot", "load": 6.5}
+{"op": "stat", "threads": 1, "ms": 378.4, "us": [37.7, 0.0, 0.0], "target": "trace", "round": 0, "n": 10000, "cache": "cold", "load": 6.2}
+{"op": "read", "threads": 1, "ms": 1545.1, "us": [71.9, 81.3, 1.1], "target": "trace", "round": 0, "n": 10000, "cache": "cold", "load": 5.9}
+{"op": "seqread", "ms": 413.8, "MiBps": 2475, "target": "trace", "round": 0, "n": 10000, "cache": "cold", "load": 5.9}
+{"op": "unlink", "threads": 1, "ms": 2481.7, "us": [247.9, 0.0, 0.0], "target": "trace", "round": 0, "n": 10000, "cache": "-", "load": 5.9}
+{"op": "create", "threads": 1, "ms": 4779.7, "us": [393.1, 16.4, 68.2], "target": "unix", "round": 0, "n": 10000, "cache": "-", "load": 6.2}
+{"op": "create", "threads": 8, "ms": 1801.8, "us": [1191.8, 47.4, 199.4], "target": "unix", "round": 0, "n": 10000, "cache": "-", "load": 6.2}
+{"op": "stat", "threads": 1, "ms": 23.4, "us": [2.2, 0.0, 0.0], "target": "unix", "round": 0, "n": 10000, "cache": "hot", "load": 6.2}
+{"op": "read", "threads": 1, "ms": 366.9, "us": [34.2, 1.5, 0.8], "target": "unix", "round": 0, "n": 10000, "cache": "hot", "load": 6.2}
+{"op": "seqwrite", "ms": 1399.8, "MiBps": 732, "target": "unix", "round": 0, "n": 10000, "cache": "-", "load": 6.2}
+{"op": "seqread", "ms": 60.9, "MiBps": 16827, "target": "unix", "round": 0, "n": 10000, "cache": "hot", "load": 6.2}
+{"op": "stat", "threads": 1, "ms": 242.8, "us": [24.1, 0.0, 0.0], "target": "unix", "round": 0, "n": 10000, "cache": "cold", "load": 6.1}
+{"op": "read", "threads": 1, "ms": 1214.4, "us": [57.8, 62.3, 1.0], "target": "unix", "round": 0, "n": 10000, "cache": "cold", "load": 6.1}
+{"op": "seqread", "ms": 189.5, "MiBps": 5403, "target": "unix", "round": 0, "n": 10000, "cache": "cold", "load": 5.9}
+{"op": "unlink", "threads": 1, "ms": 1449.5, "us": [144.7, 0.0, 0.0], "target": "unix", "round": 0, "n": 10000, "cache": "-", "load": 5.9}
+{"op": "create", "threads": 1, "ms": 795.4, "us": [48.7, 6.3, 24.3], "target": "apfsimg", "round": 0, "n": 10000, "cache": "-", "load": 5.9}
+{"op": "create", "threads": 8, "ms": 728.3, "us": [66.4, 7.9, 504.1], "target": "apfsimg", "round": 0, "n": 10000, "cache": "-", "load": 5.9}
+{"op": "stat", "threads": 1, "ms": 19.0, "us": [1.8, 0.0, 0.0], "target": "apfsimg", "round": 0, "n": 10000, "cache": "hot", "load": 5.9}
+{"op": "read", "threads": 1, "ms": 132.4, "us": [11.6, 1.2, 0.3], "target": "apfsimg", "round": 0, "n": 10000, "cache": "hot", "load": 5.9}
+{"op": "seqwrite", "ms": 479.0, "MiBps": 2138, "target": "apfsimg", "round": 0, "n": 10000, "cache": "-", "load": 5.9}
+{"op": "seqread", "ms": 56.7, "MiBps": 18055, "target": "apfsimg", "round": 0, "n": 10000, "cache": "hot", "load": 5.9}
+{"op": "stat", "threads": 1, "ms": 102.5, "us": [10.1, 0.0, 0.0], "target": "apfsimg", "round": 0, "n": 10000, "cache": "cold", "load": 5.9}
+{"op": "read", "threads": 1, "ms": 856.9, "us": [32.1, 52.6, 0.8], "target": "apfsimg", "round": 0, "n": 10000, "cache": "cold", "load": 5.9}
+{"op": "seqread", "ms": 569.9, "MiBps": 1797, "target": "apfsimg", "round": 0, "n": 10000, "cache": "cold", "load": 5.9}
+{"op": "unlink", "threads": 1, "ms": 429.6, "us": [42.8, 0.0, 0.0], "target": "apfsimg", "round": 0, "n": 10000, "cache": "-", "load": 5.9}
+{"op": "create", "threads": 1, "ms": 576.3, "us": [50.8, 2.6, 4.0], "target": "hfsram", "round": 0, "n": 10000, "cache": "-", "load": 5.6}
+{"op": "create", "threads": 8, "ms": 319.7, "us": [175.2, 38.4, 40.8], "target": "hfsram", "round": 0, "n": 10000, "cache": "-", "load": 5.6}
+{"op": "stat", "threads": 1, "ms": 15.2, "us": [1.4, 0.0, 0.0], "target": "hfsram", "round": 0, "n": 10000, "cache": "hot", "load": 5.6}
+{"op": "read", "threads": 1, "ms": 130.7, "us": [11.5, 1.0, 0.5], "target": "hfsram", "round": 0, "n": 10000, "cache": "hot", "load": 5.6}
+{"op": "seqwrite", "ms": 128.8, "MiBps": 7947, "target": "hfsram", "round": 0, "n": 10000, "cache": "-", "load": 5.6}
+{"op": "seqread", "ms": 55.4, "MiBps": 18498, "target": "hfsram", "round": 0, "n": 10000, "cache": "hot", "load": 5.6}
+{"op": "stat", "threads": 1, "ms": 41.4, "us": [4.0, 0.0, 0.0], "target": "hfsram", "round": 0, "n": 10000, "cache": "cold", "load": 5.6}
+{"op": "read", "threads": 1, "ms": 346.3, "us": [21.1, 12.4, 0.9], "target": "hfsram", "round": 0, "n": 10000, "cache": "cold", "load": 5.6}
+{"op": "seqread", "ms": 106.7, "MiBps": 9593, "target": "hfsram", "round": 0, "n": 10000, "cache": "cold", "load": 5.6}
+{"op": "unlink", "threads": 1, "ms": 463.7, "us": [46.2, 0.0, 0.0], "target": "hfsram", "round": 0, "n": 10000, "cache": "-", "load": 5.6}
+{"op": "create", "threads": 1, "ms": 14433.2, "us": [2728.0, 4.4, 4483.4], "target": "msdos", "round": 0, "n": 2000, "cache": "-", "load": 5.0}
+{"op": "create", "threads": 8, "ms": 4151.6, "us": [8714.3, 5.2, 7524.7], "target": "msdos", "round": 0, "n": 2000, "cache": "-", "load": 4.7}
+{"op": "stat", "threads": 1, "ms": 3.6, "us": [1.7, 0.0, 0.0], "target": "msdos", "round": 0, "n": 2000, "cache": "hot", "load": 4.7}
+{"op": "read", "threads": 1, "ms": 33.6, "us": [15.1, 1.1, 0.5], "target": "msdos", "round": 0, "n": 2000, "cache": "hot", "load": 4.7}
+{"op": "seqwrite", "ms": 1221.4, "MiBps": 838, "target": "msdos", "round": 0, "n": 2000, "cache": "-", "load": 4.7}
+{"op": "seqread", "ms": 56.4, "MiBps": 18159, "target": "msdos", "round": 0, "n": 2000, "cache": "hot", "load": 4.7}
+{"op": "stat", "threads": 1, "ms": 447.8, "us": [223.7, 0.0, 0.0], "target": "msdos", "round": 0, "n": 2000, "cache": "cold", "load": 4.5}
+{"op": "read", "threads": 1, "ms": 5003.8, "us": [339.1, 2160.8, 1.5], "target": "msdos", "round": 0, "n": 2000, "cache": "cold", "load": 4.2}
+{"op": "seqread", "ms": 196.9, "MiBps": 5202, "target": "msdos", "round": 0, "n": 2000, "cache": "cold", "load": 4.2}
+{"op": "unlink", "threads": 1, "ms": 2200.8, "us": [1099.9, 0.0, 0.0], "target": "msdos", "round": 0, "n": 2000, "cache": "-", "load": 4.5}
+{"op": "create", "threads": 1, "ms": 5485.6, "us": [448.4, 15.7, 84.1], "target": "nfs", "round": 1, "n": 10000, "cache": "-", "load": 4.3}
+{"op": "create", "threads": 8, "ms": 1756.2, "us": [1168.4, 40.8, 192.0], "target": "nfs", "round": 1, "n": 10000, "cache": "-", "load": 4.6}
+{"op": "stat", "threads": 1, "ms": 22.4, "us": [2.1, 0.0, 0.0], "target": "nfs", "round": 1, "n": 10000, "cache": "hot", "load": 4.6}
+{"op": "read", "threads": 1, "ms": 415.5, "us": [39.1, 1.5, 0.7], "target": "nfs", "round": 1, "n": 10000, "cache": "hot", "load": 4.6}
+{"op": "seqwrite", "ms": 1331.4, "MiBps": 769, "target": "nfs", "round": 1, "n": 10000, "cache": "-", "load": 4.6}
+{"op": "seqread", "ms": 58.6, "MiBps": 17486, "target": "nfs", "round": 1, "n": 10000, "cache": "hot", "load": 4.6}
+{"op": "stat", "threads": 1, "ms": 268.9, "us": [26.7, 0.0, 0.0], "target": "nfs", "round": 1, "n": 10000, "cache": "cold", "load": 4.6}
+{"op": "read", "threads": 1, "ms": 1326.1, "us": [65.9, 65.5, 1.0], "target": "nfs", "round": 1, "n": 10000, "cache": "cold", "load": 4.6}
+{"op": "seqread", "ms": 201.3, "MiBps": 5087, "target": "nfs", "round": 1, "n": 10000, "cache": "cold", "load": 4.6}
+{"op": "unlink", "threads": 1, "ms": 2638.3, "us": [263.4, 0.0, 0.0], "target": "nfs", "round": 1, "n": 10000, "cache": "-", "load": 4.8}
+{"op": "create", "threads": 1, "ms": 5383.5, "us": [442.7, 15.3, 79.9], "target": "trace", "round": 1, "n": 10000, "cache": "-", "load": 4.7}
+{"op": "create", "threads": 8, "ms": 4054.8, "us": [2734.9, 41.3, 463.4], "target": "trace", "round": 1, "n": 10000, "cache": "-", "load": 5.5}
+{"op": "stat", "threads": 1, "ms": 25.9, "us": [2.5, 0.0, 0.0], "target": "trace", "round": 1, "n": 10000, "cache": "hot", "load": 5.5}
+{"op": "read", "threads": 1, "ms": 619.7, "us": [58.8, 1.9, 1.0], "target": "trace", "round": 1, "n": 10000, "cache": "hot", "load": 5.5}
+{"op": "seqwrite", "ms": 2359.4, "MiBps": 434, "target": "trace", "round": 1, "n": 10000, "cache": "-", "load": 5.4}
+{"op": "seqread", "ms": 66.0, "MiBps": 15525, "target": "trace", "round": 1, "n": 10000, "cache": "hot", "load": 5.4}
+{"op": "stat", "threads": 1, "ms": 290.0, "us": [28.8, 0.0, 0.0], "target": "trace", "round": 1, "n": 10000, "cache": "cold", "load": 5.4}
+{"op": "read", "threads": 1, "ms": 1281.7, "us": [62.8, 64.2, 0.9], "target": "trace", "round": 1, "n": 10000, "cache": "cold", "load": 5.2}
+{"op": "seqread", "ms": 176.7, "MiBps": 5797, "target": "trace", "round": 1, "n": 10000, "cache": "cold", "load": 5.2}
+{"op": "unlink", "threads": 1, "ms": 1649.1, "us": [164.7, 0.0, 0.0], "target": "trace", "round": 1, "n": 10000, "cache": "-", "load": 5.2}
+{"op": "create", "threads": 1, "ms": 4461.0, "us": [361.8, 13.8, 70.2], "target": "unix", "round": 1, "n": 10000, "cache": "-", "load": 5.5}
+{"op": "create", "threads": 8, "ms": 1996.7, "us": [1310.2, 46.8, 238.3], "target": "unix", "round": 1, "n": 10000, "cache": "-", "load": 5.8}
+{"op": "stat", "threads": 1, "ms": 28.0, "us": [2.7, 0.0, 0.0], "target": "unix", "round": 1, "n": 10000, "cache": "hot", "load": 5.8}
+{"op": "read", "threads": 1, "ms": 653.3, "us": [60.7, 2.6, 1.6], "target": "unix", "round": 1, "n": 10000, "cache": "hot", "load": 5.8}
+{"op": "seqwrite", "ms": 2737.8, "MiBps": 374, "target": "unix", "round": 1, "n": 10000, "cache": "-", "load": 5.8}
+{"op": "seqread", "ms": 52.6, "MiBps": 19455, "target": "unix", "round": 1, "n": 10000, "cache": "hot", "load": 5.8}
+{"op": "stat", "threads": 1, "ms": 492.4, "us": [48.9, 0.0, 0.0], "target": "unix", "round": 1, "n": 10000, "cache": "cold", "load": 5.6}
+{"op": "read", "threads": 1, "ms": 1974.8, "us": [100.7, 94.3, 2.1], "target": "unix", "round": 1, "n": 10000, "cache": "cold", "load": 5.5}
+{"op": "seqread", "ms": 457.4, "MiBps": 2239, "target": "unix", "round": 1, "n": 10000, "cache": "cold", "load": 5.5}
+{"op": "unlink", "threads": 1, "ms": 2365.5, "us": [236.1, 0.0, 0.0], "target": "unix", "round": 1, "n": 10000, "cache": "-", "load": 5.2}
+{"op": "create", "threads": 1, "ms": 1077.9, "us": [50.6, 6.3, 50.7], "target": "apfsimg", "round": 1, "n": 10000, "cache": "-", "load": 5.2}
+{"op": "create", "threads": 8, "ms": 1449.8, "us": [95.0, 17.8, 1044.0], "target": "apfsimg", "round": 1, "n": 10000, "cache": "-", "load": 5.2}
+{"op": "stat", "threads": 1, "ms": 24.8, "us": [2.3, 0.0, 0.0], "target": "apfsimg", "round": 1, "n": 10000, "cache": "hot", "load": 5.2}
+{"op": "read", "threads": 1, "ms": 343.9, "us": [31.4, 2.0, 0.7], "target": "apfsimg", "round": 1, "n": 10000, "cache": "hot", "load": 5.0}
+{"op": "seqwrite", "ms": 977.2, "MiBps": 1048, "target": "apfsimg", "round": 1, "n": 10000, "cache": "-", "load": 5.0}
+{"op": "seqread", "ms": 70.3, "MiBps": 14567, "target": "apfsimg", "round": 1, "n": 10000, "cache": "hot", "load": 5.0}
+{"op": "stat", "threads": 1, "ms": 154.1, "us": [15.2, 0.0, 0.0], "target": "apfsimg", "round": 1, "n": 10000, "cache": "cold", "load": 5.0}
+{"op": "read", "threads": 1, "ms": 1206.5, "us": [39.5, 79.6, 1.1], "target": "apfsimg", "round": 1, "n": 10000, "cache": "cold", "load": 5.0}
+{"op": "seqread", "ms": 655.5, "MiBps": 1562, "target": "apfsimg", "round": 1, "n": 10000, "cache": "cold", "load": 5.1}
+{"op": "unlink", "threads": 1, "ms": 748.4, "us": [74.6, 0.0, 0.0], "target": "apfsimg", "round": 1, "n": 10000, "cache": "-", "load": 5.1}
+{"op": "create", "threads": 1, "ms": 1112.2, "us": [93.7, 6.4, 10.6], "target": "hfsram", "round": 1, "n": 10000, "cache": "-", "load": 5.1}
+{"op": "create", "threads": 8, "ms": 720.0, "us": [357.4, 101.4, 102.9], "target": "hfsram", "round": 1, "n": 10000, "cache": "-", "load": 5.1}
+{"op": "stat", "threads": 1, "ms": 36.3, "us": [3.4, 0.0, 0.0], "target": "hfsram", "round": 1, "n": 10000, "cache": "hot", "load": 5.1}
+{"op": "read", "threads": 1, "ms": 281.0, "us": [25.5, 1.4, 0.9], "target": "hfsram", "round": 1, "n": 10000, "cache": "hot", "load": 5.1}
+{"op": "seqwrite", "ms": 203.7, "MiBps": 5027, "target": "hfsram", "round": 1, "n": 10000, "cache": "-", "load": 5.1}
+{"op": "seqread", "ms": 80.7, "MiBps": 12685, "target": "hfsram", "round": 1, "n": 10000, "cache": "hot", "load": 5.1}
+{"op": "stat", "threads": 1, "ms": 58.5, "us": [5.7, 0.0, 0.0], "target": "hfsram", "round": 1, "n": 10000, "cache": "cold", "load": 5.0}
+{"op": "read", "threads": 1, "ms": 368.8, "us": [22.5, 13.2, 1.0], "target": "hfsram", "round": 1, "n": 10000, "cache": "cold", "load": 5.0}
+{"op": "seqread", "ms": 100.9, "MiBps": 10153, "target": "hfsram", "round": 1, "n": 10000, "cache": "cold", "load": 5.0}
+{"op": "unlink", "threads": 1, "ms": 480.6, "us": [47.9, 0.0, 0.0], "target": "hfsram", "round": 1, "n": 10000, "cache": "-", "load": 5.0}
+{"op": "create", "threads": 1, "ms": 20392.4, "us": [3338.7, 6.6, 6850.0], "target": "msdos", "round": 1, "n": 2000, "cache": "-", "load": 4.1}
+{"op": "create", "threads": 8, "ms": 11662.0, "us": [13646.1, 6.3, 32490.7], "target": "msdos", "round": 1, "n": 2000, "cache": "-", "load": 4.5}
+{"op": "stat", "threads": 1, "ms": 4.7, "us": [2.2, 0.0, 0.0], "target": "msdos", "round": 1, "n": 2000, "cache": "hot", "load": 4.5}
+{"op": "read", "threads": 1, "ms": 35.8, "us": [16.2, 1.0, 0.5], "target": "msdos", "round": 1, "n": 2000, "cache": "hot", "load": 4.5}
+{"op": "seqwrite", "ms": 1021.8, "MiBps": 1002, "target": "msdos", "round": 1, "n": 2000, "cache": "-", "load": 4.5}
+{"op": "seqread", "ms": 51.0, "MiBps": 20062, "target": "msdos", "round": 1, "n": 2000, "cache": "hot", "load": 4.5}
+{"op": "stat", "threads": 1, "ms": 452.4, "us": [225.9, 0.0, 0.0], "target": "msdos", "round": 1, "n": 2000, "cache": "cold", "load": 4.5}
+{"op": "read", "threads": 1, "ms": 4905.7, "us": [325.3, 2125.9, 1.3], "target": "msdos", "round": 1, "n": 2000, "cache": "cold", "load": 4.1}
+{"op": "seqread", "ms": 150.2, "MiBps": 6817, "target": "msdos", "round": 1, "n": 2000, "cache": "cold", "load": 4.1}
+{"op": "unlink", "threads": 1, "ms": 1760.7, "us": [880.1, 0.0, 0.0], "target": "msdos", "round": 1, "n": 2000, "cache": "-", "load": 4.1}
+{"op": "create", "threads": 1, "ms": 563.3, "us": [40.2, 5.4, 10.6], "target": "apfs", "round": 1, "n": 10000, "cache": "-", "load": 4.0}
+{"op": "create", "threads": 8, "ms": 333.7, "us": [135.0, 78.5, 52.4], "target": "apfs", "round": 1, "n": 10000, "cache": "-", "load": 4.0}
+{"op": "stat", "threads": 1, "ms": 18.4, "us": [1.7, 0.0, 0.0], "target": "apfs", "round": 1, "n": 10000, "cache": "hot", "load": 4.0}
+{"op": "read", "threads": 1, "ms": 131.2, "us": [11.8, 0.9, 0.3], "target": "apfs", "round": 1, "n": 10000, "cache": "hot", "load": 4.0}
+{"op": "seqwrite", "ms": 201.3, "MiBps": 5088, "target": "apfs", "round": 1, "n": 10000, "cache": "-", "load": 4.0}
+{"op": "seqread", "ms": 54.2, "MiBps": 18886, "target": "apfs", "round": 1, "n": 10000, "cache": "hot", "load": 4.0}
+{"op": "unlink", "threads": 1, "ms": 393.8, "us": [39.3, 0.0, 0.0], "target": "apfs", "round": 1, "n": 10000, "cache": "-", "load": 4.0}
+{"op": "create", "threads": 1, "ms": 5322.1, "us": [438.9, 14.6, 78.4], "target": "trace", "round": 2, "n": 10000, "cache": "-", "load": 3.7}
+{"op": "create", "threads": 8, "ms": 2828.2, "us": [1885.8, 42.4, 330.9], "target": "trace", "round": 2, "n": 10000, "cache": "-", "load": 4.6}
+{"op": "stat", "threads": 1, "ms": 45.8, "us": [3.9, 0.0, 0.0], "target": "trace", "round": 2, "n": 10000, "cache": "hot", "load": 4.6}
+{"op": "read", "threads": 1, "ms": 430.6, "us": [40.6, 1.5, 0.7], "target": "trace", "round": 2, "n": 10000, "cache": "hot", "load": 4.6}
+{"op": "seqwrite", "ms": 1639.8, "MiBps": 624, "target": "trace", "round": 2, "n": 10000, "cache": "-", "load": 4.6}
+{"op": "seqread", "ms": 55.6, "MiBps": 18405, "target": "trace", "round": 2, "n": 10000, "cache": "hot", "load": 4.6}
+{"op": "stat", "threads": 1, "ms": 304.2, "us": [30.2, 0.0, 0.0], "target": "trace", "round": 2, "n": 10000, "cache": "cold", "load": 4.4}
+{"op": "read", "threads": 1, "ms": 1337.5, "us": [66.2, 66.3, 1.0], "target": "trace", "round": 2, "n": 10000, "cache": "cold", "load": 4.4}
+{"op": "seqread", "ms": 191.0, "MiBps": 5360, "target": "trace", "round": 2, "n": 10000, "cache": "cold", "load": 4.4}
+{"op": "unlink", "threads": 1, "ms": 1691.2, "us": [168.9, 0.0, 0.0], "target": "trace", "round": 2, "n": 10000, "cache": "-", "load": 4.4}
+{"op": "create", "threads": 1, "ms": 5682.4, "us": [469.8, 17.7, 80.2], "target": "unix", "round": 2, "n": 10000, "cache": "-", "load": 4.9}
+{"op": "create", "threads": 8, "ms": 3577.8, "us": [2337.5, 47.5, 453.4], "target": "unix", "round": 2, "n": 10000, "cache": "-", "load": 5.9}
+{"op": "stat", "threads": 1, "ms": 37.1, "us": [3.5, 0.0, 0.0], "target": "unix", "round": 2, "n": 10000, "cache": "hot", "load": 5.9}
+{"op": "read", "threads": 1, "ms": 581.8, "us": [54.2, 2.3, 1.3], "target": "unix", "round": 2, "n": 10000, "cache": "hot", "load": 5.9}
+{"op": "seqwrite", "ms": 1627.7, "MiBps": 629, "target": "unix", "round": 2, "n": 10000, "cache": "-", "load": 5.9}
+{"op": "seqread", "ms": 57.8, "MiBps": 17727, "target": "unix", "round": 2, "n": 10000, "cache": "hot", "load": 5.9}
+{"op": "stat", "threads": 1, "ms": 288.9, "us": [28.7, 0.0, 0.0], "target": "unix", "round": 2, "n": 10000, "cache": "cold", "load": 5.6}
+{"op": "read", "threads": 1, "ms": 1185.9, "us": [56.8, 60.5, 1.0], "target": "unix", "round": 2, "n": 10000, "cache": "cold", "load": 5.6}
+{"op": "seqread", "ms": 201.4, "MiBps": 5084, "target": "unix", "round": 2, "n": 10000, "cache": "cold", "load": 5.6}
+{"op": "unlink", "threads": 1, "ms": 1566.0, "us": [156.4, 0.0, 0.0], "target": "unix", "round": 2, "n": 10000, "cache": "-", "load": 5.6}
+{"op": "create", "threads": 1, "ms": 1080.5, "us": [48.9, 6.3, 52.6], "target": "apfsimg", "round": 2, "n": 10000, "cache": "-", "load": 5.5}
+{"op": "create", "threads": 8, "ms": 909.2, "us": [50.9, 6.6, 665.6], "target": "apfsimg", "round": 2, "n": 10000, "cache": "-", "load": 5.5}
+{"op": "stat", "threads": 1, "ms": 18.6, "us": [1.8, 0.0, 0.0], "target": "apfsimg", "round": 2, "n": 10000, "cache": "hot", "load": 5.5}
+{"op": "read", "threads": 1, "ms": 160.9, "us": [14.5, 1.2, 0.3], "target": "apfsimg", "round": 2, "n": 10000, "cache": "hot", "load": 5.5}
+{"op": "seqwrite", "ms": 739.4, "MiBps": 1385, "target": "apfsimg", "round": 2, "n": 10000, "cache": "-", "load": 5.5}
+{"op": "seqread", "ms": 55.3, "MiBps": 18527, "target": "apfsimg", "round": 2, "n": 10000, "cache": "hot", "load": 5.5}
+{"op": "stat", "threads": 1, "ms": 114.0, "us": [11.3, 0.0, 0.0], "target": "apfsimg", "round": 2, "n": 10000, "cache": "cold", "load": 5.3}
+{"op": "read", "threads": 1, "ms": 858.4, "us": [31.9, 52.9, 0.7], "target": "apfsimg", "round": 2, "n": 10000, "cache": "cold", "load": 5.3}
+{"op": "seqread", "ms": 441.9, "MiBps": 2317, "target": "apfsimg", "round": 2, "n": 10000, "cache": "cold", "load": 5.3}
+{"op": "unlink", "threads": 1, "ms": 402.6, "us": [40.1, 0.0, 0.0], "target": "apfsimg", "round": 2, "n": 10000, "cache": "-", "load": 5.3}
+{"op": "create", "threads": 1, "ms": 621.9, "us": [54.1, 3.1, 4.7], "target": "hfsram", "round": 2, "n": 10000, "cache": "-", "load": 5.3}
+{"op": "create", "threads": 8, "ms": 323.1, "us": [175.6, 39.6, 41.4], "target": "hfsram", "round": 2, "n": 10000, "cache": "-", "load": 5.9}
+{"op": "stat", "threads": 1, "ms": 15.9, "us": [1.5, 0.0, 0.0], "target": "hfsram", "round": 2, "n": 10000, "cache": "hot", "load": 5.9}
+{"op": "read", "threads": 1, "ms": 140.6, "us": [12.3, 1.1, 0.5], "target": "hfsram", "round": 2, "n": 10000, "cache": "hot", "load": 5.9}
+{"op": "seqwrite", "ms": 106.6, "MiBps": 9608, "target": "hfsram", "round": 2, "n": 10000, "cache": "-", "load": 5.9}
+{"op": "seqread", "ms": 53.7, "MiBps": 19072, "target": "hfsram", "round": 2, "n": 10000, "cache": "hot", "load": 5.9}
+{"op": "stat", "threads": 1, "ms": 41.0, "us": [4.0, 0.0, 0.0], "target": "hfsram", "round": 2, "n": 10000, "cache": "cold", "load": 5.9}
+{"op": "read", "threads": 1, "ms": 348.0, "us": [21.1, 12.5, 0.9], "target": "hfsram", "round": 2, "n": 10000, "cache": "cold", "load": 5.9}
+{"op": "seqread", "ms": 65.8, "MiBps": 15551, "target": "hfsram", "round": 2, "n": 10000, "cache": "cold", "load": 5.9}
+{"op": "unlink", "threads": 1, "ms": 541.0, "us": [54.0, 0.0, 0.0], "target": "hfsram", "round": 2, "n": 10000, "cache": "-", "load": 5.9}
+{"op": "create", "threads": 1, "ms": 13921.9, "us": [2456.8, 4.7, 4498.7], "target": "msdos", "round": 2, "n": 2000, "cache": "-", "load": 5.3}
+{"op": "create", "threads": 8, "ms": 7160.9, "us": [12205.6, 6.2, 16167.8], "target": "msdos", "round": 2, "n": 2000, "cache": "-", "load": 5.3}
+{"op": "stat", "threads": 1, "ms": 4.0, "us": [1.9, 0.0, 0.0], "target": "msdos", "round": 2, "n": 2000, "cache": "hot", "load": 5.3}
+{"op": "read", "threads": 1, "ms": 34.4, "us": [15.3, 1.3, 0.5], "target": "msdos", "round": 2, "n": 2000, "cache": "hot", "load": 5.3}
+{"op": "seqwrite", "ms": 495.2, "MiBps": 2068, "target": "msdos", "round": 2, "n": 2000, "cache": "-", "load": 5.2}
+{"op": "seqread", "ms": 55.9, "MiBps": 18332, "target": "msdos", "round": 2, "n": 2000, "cache": "hot", "load": 5.2}
+{"op": "stat", "threads": 1, "ms": 448.5, "us": [224.0, 0.0, 0.0], "target": "msdos", "round": 2, "n": 2000, "cache": "cold", "load": 5.2}
+{"op": "read", "threads": 1, "ms": 4868.3, "us": [317.9, 2114.4, 1.4], "target": "msdos", "round": 2, "n": 2000, "cache": "cold", "load": 5.1}
+{"op": "seqread", "ms": 157.8, "MiBps": 6490, "target": "msdos", "round": 2, "n": 2000, "cache": "cold", "load": 5.1}
+{"op": "unlink", "threads": 1, "ms": 2001.5, "us": [1000.4, 0.0, 0.0], "target": "msdos", "round": 2, "n": 2000, "cache": "-", "load": 4.9}
+{"op": "create", "threads": 1, "ms": 597.4, "us": [42.3, 5.7, 11.6], "target": "apfs", "round": 2, "n": 10000, "cache": "-", "load": 4.9}
+{"op": "create", "threads": 8, "ms": 346.2, "us": [138.8, 77.0, 59.8], "target": "apfs", "round": 2, "n": 10000, "cache": "-", "load": 5.4}
+{"op": "stat", "threads": 1, "ms": 20.8, "us": [2.0, 0.0, 0.0], "target": "apfs", "round": 2, "n": 10000, "cache": "hot", "load": 5.4}
+{"op": "read", "threads": 1, "ms": 142.8, "us": [12.7, 1.1, 0.4], "target": "apfs", "round": 2, "n": 10000, "cache": "hot", "load": 5.4}
+{"op": "seqwrite", "ms": 197.2, "MiBps": 5192, "target": "apfs", "round": 2, "n": 10000, "cache": "-", "load": 5.4}
+{"op": "seqread", "ms": 56.3, "MiBps": 18192, "target": "apfs", "round": 2, "n": 10000, "cache": "hot", "load": 5.4}
+{"op": "unlink", "threads": 1, "ms": 435.7, "us": [43.4, 0.0, 0.0], "target": "apfs", "round": 2, "n": 10000, "cache": "-", "load": 5.4}
+{"op": "create", "threads": 1, "ms": 5231.9, "us": [426.4, 15.2, 81.2], "target": "nfs", "round": 2, "n": 10000, "cache": "-", "load": 5.3}
+{"op": "create", "threads": 8, "ms": 1755.4, "us": [1167.3, 39.5, 191.6], "target": "nfs", "round": 2, "n": 10000, "cache": "-", "load": 5.3}
+{"op": "stat", "threads": 1, "ms": 22.7, "us": [2.2, 0.0, 0.0], "target": "nfs", "round": 2, "n": 10000, "cache": "hot", "load": 5.3}
+{"op": "read", "threads": 1, "ms": 420.5, "us": [39.6, 1.5, 0.7], "target": "nfs", "round": 2, "n": 10000, "cache": "hot", "load": 5.3}
+{"op": "seqwrite", "ms": 1248.6, "MiBps": 820, "target": "nfs", "round": 2, "n": 10000, "cache": "-", "load": 5.1}
+{"op": "seqread", "ms": 57.6, "MiBps": 17763, "target": "nfs", "round": 2, "n": 10000, "cache": "hot", "load": 5.1}
+{"op": "stat", "threads": 1, "ms": 295.7, "us": [29.4, 0.0, 0.0], "target": "nfs", "round": 2, "n": 10000, "cache": "cold", "load": 5.1}
+{"op": "read", "threads": 1, "ms": 1320.0, "us": [65.0, 65.8, 1.0], "target": "nfs", "round": 2, "n": 10000, "cache": "cold", "load": 5.1}
+{"op": "seqread", "ms": 180.0, "MiBps": 5688, "target": "nfs", "round": 2, "n": 10000, "cache": "cold", "load": 5.1}
+{"op": "unlink", "threads": 1, "ms": 1665.4, "us": [166.3, 0.0, 0.0], "target": "nfs", "round": 2, "n": 10000, "cache": "-", "load": 4.8}
+{"op": "create", "threads": 1, "ms": 4415.1, "us": [364.6, 15.2, 61.4], "target": "unix", "round": 3, "n": 10000, "cache": "-", "load": 4.8}
+{"op": "create", "threads": 8, "ms": 1807.1, "us": [1194.2, 43.5, 205.4], "target": "unix", "round": 3, "n": 10000, "cache": "-", "load": 4.8}
+{"op": "stat", "threads": 1, "ms": 23.4, "us": [2.2, 0.0, 0.0], "target": "unix", "round": 3, "n": 10000, "cache": "hot", "load": 4.8}
+{"op": "read", "threads": 1, "ms": 368.9, "us": [34.3, 1.6, 0.7], "target": "unix", "round": 3, "n": 10000, "cache": "hot", "load": 4.5}
+{"op": "seqwrite", "ms": 1345.2, "MiBps": 761, "target": "unix", "round": 3, "n": 10000, "cache": "-", "load": 4.5}
+{"op": "seqread", "ms": 54.1, "MiBps": 18911, "target": "unix", "round": 3, "n": 10000, "cache": "hot", "load": 4.5}
+{"op": "stat", "threads": 1, "ms": 253.3, "us": [25.2, 0.0, 0.0], "target": "unix", "round": 3, "n": 10000, "cache": "cold", "load": 4.5}
+{"op": "read", "threads": 1, "ms": 1159.9, "us": [55.0, 59.9, 0.9], "target": "unix", "round": 3, "n": 10000, "cache": "cold", "load": 4.5}
+{"op": "seqread", "ms": 179.1, "MiBps": 5716, "target": "unix", "round": 3, "n": 10000, "cache": "cold", "load": 4.5}
+{"op": "unlink", "threads": 1, "ms": 1396.3, "us": [139.4, 0.0, 0.0], "target": "unix", "round": 3, "n": 10000, "cache": "-", "load": 4.5}
+{"op": "create", "threads": 1, "ms": 1052.0, "us": [47.0, 6.1, 51.9], "target": "apfsimg", "round": 3, "n": 10000, "cache": "-", "load": 4.5}
+{"op": "create", "threads": 8, "ms": 940.4, "us": [56.2, 7.5, 685.4], "target": "apfsimg", "round": 3, "n": 10000, "cache": "-", "load": 4.5}
+{"op": "stat", "threads": 1, "ms": 19.8, "us": [1.9, 0.0, 0.0], "target": "apfsimg", "round": 3, "n": 10000, "cache": "hot", "load": 4.5}
+{"op": "read", "threads": 1, "ms": 163.0, "us": [14.6, 1.2, 0.3], "target": "apfsimg", "round": 3, "n": 10000, "cache": "hot", "load": 4.5}
+{"op": "seqwrite", "ms": 802.3, "MiBps": 1276, "target": "apfsimg", "round": 3, "n": 10000, "cache": "-", "load": 4.5}
+{"op": "seqread", "ms": 51.7, "MiBps": 19802, "target": "apfsimg", "round": 3, "n": 10000, "cache": "hot", "load": 4.5}
+{"op": "stat", "threads": 1, "ms": 104.6, "us": [10.3, 0.0, 0.0], "target": "apfsimg", "round": 3, "n": 10000, "cache": "cold", "load": 4.5}
+{"op": "read", "threads": 1, "ms": 851.7, "us": [30.5, 53.7, 0.8], "target": "apfsimg", "round": 3, "n": 10000, "cache": "cold", "load": 4.3}
+{"op": "seqread", "ms": 454.0, "MiBps": 2255, "target": "apfsimg", "round": 3, "n": 10000, "cache": "cold", "load": 4.3}
+{"op": "unlink", "threads": 1, "ms": 388.0, "us": [38.7, 0.0, 0.0], "target": "apfsimg", "round": 3, "n": 10000, "cache": "-", "load": 4.3}
+{"op": "create", "threads": 1, "ms": 555.4, "us": [49.3, 2.4, 3.6], "target": "hfsram", "round": 3, "n": 10000, "cache": "-", "load": 4.3}
+{"op": "create", "threads": 8, "ms": 313.8, "us": [171.6, 37.2, 41.1], "target": "hfsram", "round": 3, "n": 10000, "cache": "-", "load": 4.3}
+{"op": "stat", "threads": 1, "ms": 14.8, "us": [1.4, 0.0, 0.0], "target": "hfsram", "round": 3, "n": 10000, "cache": "hot", "load": 4.3}
+{"op": "read", "threads": 1, "ms": 162.1, "us": [14.6, 1.0, 0.5], "target": "hfsram", "round": 3, "n": 10000, "cache": "hot", "load": 4.3}
+{"op": "seqwrite", "ms": 76.5, "MiBps": 13377, "target": "hfsram", "round": 3, "n": 10000, "cache": "-", "load": 4.3}
+{"op": "seqread", "ms": 49.7, "MiBps": 20616, "target": "hfsram", "round": 3, "n": 10000, "cache": "hot", "load": 4.3}
+{"op": "stat", "threads": 1, "ms": 80.5, "us": [7.9, 0.0, 0.0], "target": "hfsram", "round": 3, "n": 10000, "cache": "cold", "load": 4.3}
+{"op": "read", "threads": 1, "ms": 353.4, "us": [21.2, 13.0, 0.9], "target": "hfsram", "round": 3, "n": 10000, "cache": "cold", "load": 4.2}
+{"op": "seqread", "ms": 58.0, "MiBps": 17664, "target": "hfsram", "round": 3, "n": 10000, "cache": "cold", "load": 4.2}
+{"op": "unlink", "threads": 1, "ms": 403.4, "us": [40.2, 0.0, 0.0], "target": "hfsram", "round": 3, "n": 10000, "cache": "-", "load": 4.2}
+{"op": "create", "threads": 1, "ms": 15900.4, "us": [2710.6, 5.2, 5233.6], "target": "msdos", "round": 3, "n": 2000, "cache": "-", "load": 3.6}
+{"op": "create", "threads": 8, "ms": 9050.7, "us": [12211.1, 5.1, 23444.1], "target": "msdos", "round": 3, "n": 2000, "cache": "-", "load": 4.1}
+{"op": "stat", "threads": 1, "ms": 3.6, "us": [1.7, 0.0, 0.0], "target": "msdos", "round": 3, "n": 2000, "cache": "hot", "load": 4.1}
+{"op": "read", "threads": 1, "ms": 32.1, "us": [14.4, 1.0, 0.5], "target": "msdos", "round": 3, "n": 2000, "cache": "hot", "load": 4.1}
+{"op": "seqwrite", "ms": 663.8, "MiBps": 1543, "target": "msdos", "round": 3, "n": 2000, "cache": "-", "load": 4.1}
+{"op": "seqread", "ms": 52.1, "MiBps": 19664, "target": "msdos", "round": 3, "n": 2000, "cache": "hot", "load": 4.1}
+{"op": "stat", "threads": 1, "ms": 420.4, "us": [210.0, 0.0, 0.0], "target": "msdos", "round": 3, "n": 2000, "cache": "cold", "load": 4.1}
+{"op": "read", "threads": 1, "ms": 4837.4, "us": [304.5, 2112.7, 1.1], "target": "msdos", "round": 3, "n": 2000, "cache": "cold", "load": 5.9}
+{"op": "seqread", "ms": 150.6, "MiBps": 6800, "target": "msdos", "round": 3, "n": 2000, "cache": "cold", "load": 5.9}
+{"op": "unlink", "threads": 1, "ms": 2033.3, "us": [1016.4, 0.0, 0.0], "target": "msdos", "round": 3, "n": 2000, "cache": "-", "load": 5.9}
+{"op": "create", "threads": 1, "ms": 615.6, "us": [42.8, 6.1, 12.5], "target": "apfs", "round": 3, "n": 10000, "cache": "-", "load": 5.9}
+{"op": "create", "threads": 8, "ms": 322.3, "us": [130.9, 75.4, 50.3], "target": "apfs", "round": 3, "n": 10000, "cache": "-", "load": 5.9}
+{"op": "stat", "threads": 1, "ms": 19.3, "us": [1.8, 0.0, 0.0], "target": "apfs", "round": 3, "n": 10000, "cache": "hot", "load": 5.9}
+{"op": "read", "threads": 1, "ms": 153.3, "us": [13.9, 1.0, 0.3], "target": "apfs", "round": 3, "n": 10000, "cache": "hot", "load": 5.9}
+{"op": "seqwrite", "ms": 200.6, "MiBps": 5105, "target": "apfs", "round": 3, "n": 10000, "cache": "-", "load": 5.9}
+{"op": "seqread", "ms": 50.3, "MiBps": 20361, "target": "apfs", "round": 3, "n": 10000, "cache": "hot", "load": 5.9}
+{"op": "unlink", "threads": 1, "ms": 411.3, "us": [41.0, 0.0, 0.0], "target": "apfs", "round": 3, "n": 10000, "cache": "-", "load": 5.9}
+{"op": "create", "threads": 1, "ms": 5067.9, "us": [413.8, 14.7, 77.9], "target": "nfs", "round": 3, "n": 10000, "cache": "-", "load": 5.6}
+{"op": "create", "threads": 8, "ms": 1758.1, "us": [1166.3, 42.9, 191.9], "target": "nfs", "round": 3, "n": 10000, "cache": "-", "load": 6.2}
+{"op": "stat", "threads": 1, "ms": 23.0, "us": [2.2, 0.0, 0.0], "target": "nfs", "round": 3, "n": 10000, "cache": "hot", "load": 6.2}
+{"op": "read", "threads": 1, "ms": 418.9, "us": [39.3, 1.6, 0.8], "target": "nfs", "round": 3, "n": 10000, "cache": "hot", "load": 6.2}
+{"op": "seqwrite", "ms": 1184.3, "MiBps": 865, "target": "nfs", "round": 3, "n": 10000, "cache": "-", "load": 6.2}
+{"op": "seqread", "ms": 50.4, "MiBps": 20325, "target": "nfs", "round": 3, "n": 10000, "cache": "hot", "load": 6.2}
+{"op": "stat", "threads": 1, "ms": 285.6, "us": [28.4, 0.0, 0.0], "target": "nfs", "round": 3, "n": 10000, "cache": "cold", "load": 6.2}
+{"op": "read", "threads": 1, "ms": 1334.9, "us": [66.5, 65.7, 1.0], "target": "nfs", "round": 3, "n": 10000, "cache": "cold", "load": 5.7}
+{"op": "seqread", "ms": 159.2, "MiBps": 6431, "target": "nfs", "round": 3, "n": 10000, "cache": "cold", "load": 5.7}
+{"op": "unlink", "threads": 1, "ms": 1623.9, "us": [162.1, 0.0, 0.0], "target": "nfs", "round": 3, "n": 10000, "cache": "-", "load": 5.7}
+{"op": "create", "threads": 1, "ms": 5443.2, "us": [448.6, 14.8, 80.6], "target": "trace", "round": 3, "n": 10000, "cache": "-", "load": 5.6}
+{"op": "create", "threads": 8, "ms": 2238.7, "us": [1489.2, 35.4, 263.0], "target": "trace", "round": 3, "n": 10000, "cache": "-", "load": 5.6}
+{"op": "stat", "threads": 1, "ms": 34.8, "us": [3.3, 0.0, 0.0], "target": "trace", "round": 3, "n": 10000, "cache": "hot", "load": 5.6}
+{"op": "read", "threads": 1, "ms": 421.9, "us": [39.7, 1.5, 0.7], "target": "trace", "round": 3, "n": 10000, "cache": "hot", "load": 5.6}
+{"op": "seqwrite", "ms": 1620.0, "MiBps": 632, "target": "trace", "round": 3, "n": 10000, "cache": "-", "load": 5.6}
+{"op": "seqread", "ms": 59.5, "MiBps": 17224, "target": "trace", "round": 3, "n": 10000, "cache": "hot", "load": 5.6}
+{"op": "stat", "threads": 1, "ms": 325.1, "us": [32.3, 0.0, 0.0], "target": "trace", "round": 3, "n": 10000, "cache": "cold", "load": 5.6}
+{"op": "read", "threads": 1, "ms": 1420.5, "us": [70.6, 70.2, 1.0], "target": "trace", "round": 3, "n": 10000, "cache": "cold", "load": 5.6}
+{"op": "seqread", "ms": 200.9, "MiBps": 5096, "target": "trace", "round": 3, "n": 10000, "cache": "cold", "load": 5.6}
+{"op": "unlink", "threads": 1, "ms": 1799.4, "us": [179.7, 0.0, 0.0], "target": "trace", "round": 3, "n": 10000, "cache": "-", "load": 5.6}
