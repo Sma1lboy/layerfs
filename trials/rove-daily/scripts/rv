@@ -1,0 +1,4 @@
+#!/bin/bash
+# rv argv... : the rove CLI against the sandbox only (same variables dev:sandbox sets)
+T=/private/tmp/lfs-trial; R=$T/home/.rove
+exec $T/scripts/clean.sh ROVE_HOME_DIR=$T/home ROVE_SANDBOX_HOME_DIR=$T/home ROVE_DAEMON_SOCKET_PATH=$R/daemon.sock ROVE_PTY_SOCKET_PATH=$R/pty.sock ROVE_DAEMON_PID_PATH=$R/daemon.pid ROVE_PTY_PID_PATH=$R/pty.pid ROVE_DEV=1 bash -c "cd $T/rove/packages/rove && exec bun --conditions=browser ./src/cli/rove.ts \"\$@\"" rv "$@"

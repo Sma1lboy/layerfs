@@ -1,0 +1,8 @@
+{"kind": "layerfs", "step": "open x3", "total": 1.5}
+{"kind": "layerfs", "step": "setup, one after another", "each": [{"s": 14.4, "rc": 0, "load": 7.9}, {"s": 14.0, "rc": 0, "load": 6.6}, {"s": 12.5, "rc": 0, "load": 5.4}]}
+{"kind": "layerfs", "step": "1 unit + 2 typecheck", "typecheck": [{"s": 109.4, "rc": 0, "load": 5.4}, {"s": 108.9, "rc": 0, "load": 5.4}], "unit": {"s": 447.8, "rc": 1, "load": 5.0}, "total": 448, "load_end": 9.4}
+{"kind": "layerfs", "step": "close x3", "status": ["removed", "removed", "removed"], "total": 2.5}
+{"kind": "worktree", "step": "open x3", "total": 9.0}
+{"kind": "worktree", "step": "setup, one after another", "each": [{"s": 8.0, "rc": 0, "load": 7.4}, {"s": 4.2, "rc": 0, "load": 7.7}, {"s": 3.6, "rc": 0, "load": 7.4}]}
+{"kind": "worktree", "step": "1 unit + 2 typecheck", "typecheck": [{"s": 125.6, "rc": 0, "load": 7.5}, {"s": 125.0, "rc": 0, "load": 7.5}], "unit": {"s": 463.6, "rc": 1, "load": 7.4}, "total": 464, "load_end": 10.5}
+{"kind": "worktree", "step": "close x3", "status": ["removed", "removed", "removed"], "total": 32.2}

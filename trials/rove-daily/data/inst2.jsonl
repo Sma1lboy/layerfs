@@ -1,0 +1,14 @@
+{"target": "lfs", "op": "unchanged", "round": 0, "s": 3.41, "rc": 0, "load": 4.3, "said": "$ node scripts/opentui-types-cache.mjs restore || bun run build:opentui-types:fresh"}
+{"target": "lfs", "op": "few packages", "round": 0, "s": 9.96, "rc": 0, "load": 3.9, "said": "$ bun --filter @opentui/core build:types && bun --filter @opentui/react build:types && nod"}
+{"target": "wt", "op": "unchanged", "round": 0, "s": 1.8, "rc": 0, "load": 4.1, "said": "$ node scripts/opentui-types-cache.mjs restore || bun run build:opentui-types:fresh"}
+{"target": "wt", "op": "few packages", "round": 0, "s": 3.05, "rc": 0, "load": 4.1, "said": "$ node scripts/opentui-types-cache.mjs restore || bun run build:opentui-types:fresh"}
+{"target": "wt", "op": "unchanged", "round": 1, "s": 1.47, "rc": 0, "load": 4.1, "said": "$ node scripts/opentui-types-cache.mjs restore || bun run build:opentui-types:fresh"}
+{"target": "wt", "op": "few packages", "round": 1, "s": 1.85, "rc": 0, "load": 4.1, "said": "$ node scripts/opentui-types-cache.mjs restore || bun run build:opentui-types:fresh"}
+{"target": "lfs", "op": "unchanged", "round": 1, "s": 1.74, "rc": 0, "load": 4.1, "said": "$ node scripts/opentui-types-cache.mjs restore || bun run build:opentui-types:fresh"}
+{"target": "lfs", "op": "few packages", "round": 1, "s": 4.94, "rc": 0, "load": 3.9, "said": "$ bun --filter @opentui/core build:types && bun --filter @opentui/react build:types && nod"}
+{"target": "lfs", "op": "unchanged", "round": 2, "s": 1.57, "rc": 0, "load": 3.9, "said": "$ node scripts/opentui-types-cache.mjs restore || bun run build:opentui-types:fresh"}
+{"target": "lfs", "op": "few packages", "round": 2, "s": 4.87, "rc": 0, "load": 4.0, "said": "$ bun --filter @opentui/core build:types && bun --filter @opentui/react build:types && nod"}
+{"target": "wt", "op": "unchanged", "round": 2, "s": 1.54, "rc": 0, "load": 3.7, "said": "$ node scripts/opentui-types-cache.mjs restore || bun run build:opentui-types:fresh"}
+{"target": "wt", "op": "few packages", "round": 2, "s": 1.51, "rc": 0, "load": 3.7, "said": "$ node scripts/opentui-types-cache.mjs restore || bun run build:opentui-types:fresh"}
+{"target": "wt", "op": "restore", "round": 9, "s": 1.47, "rc": 0, "load": 3.7, "said": "$ node scripts/opentui-types-cache.mjs restore || bun run build:opentui-types:fresh"}
+{"target": "lfs", "op": "restore", "round": 9, "s": 4.36, "rc": 0, "load": 3.5, "said": "$ bun --filter @opentui/core build:types && bun --filter @opentui/react build:types && nod"}
