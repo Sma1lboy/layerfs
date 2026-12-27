@@ -466,6 +466,14 @@ An NFS ready receipt has `abi_major == 0` and its `mount_id` is the port.
 Forced teardown on this route is in
 [Daemon: Control calls](../daemon/control-calls.md#force).
 
+### Known limits of a macOS mount
+
+| Limit | What happens |
+| --- | --- |
+| Extended attributes last as long as the mount | They live in the export's companions, never in a Commit. After an unmount and a new mount, a file has its bytes and mode but none of its own attributes, `com.apple.quarantine` and resource forks included |
+| macOS treats the mount as a network volume | A process judged by an app that has no permission for network volumes waits inside its first `open(2)` or directory read for the user's answer to a system dialog, with no error and no limit (still waiting after 17 minutes, macOS 27.3). The app judged is the one that started the process, for example `tmux` or `node` for what launchd started, not the terminal of the person who mounted. `tccd` logs it as `kTCCServiceSystemPolicyNetworkVolumes`. The waiting process can be killed |
+| Such a waiting process holds up a forced unmount | `umount -f` of that mount did not end within its 60 s while the process waited, and ended as soon as it was killed |
+
 ### Who can reach an export
 
 The export listens on `127.0.0.1`, and on macOS on a socket only its user can
