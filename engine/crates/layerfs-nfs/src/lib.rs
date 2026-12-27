@@ -22,6 +22,7 @@ pub mod kernel;
 pub(crate) mod procedures;
 pub mod protocol;
 mod server;
+mod stream;
 
 pub use kernel::Released;
 pub use procedures::program::TRANSFER_WINDOW;

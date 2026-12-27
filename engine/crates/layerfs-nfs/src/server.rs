@@ -1,4 +1,5 @@
 //! One export on one loopback TCP listener: MOUNT and NFS on the same port.
+//! [`Server::also_on`] serves the same export on a local socket too.
 //!
 //! Each accepted connection is served by its own thread, one call at a time,
 //! in arrival order. A call's reply is written first; only after that single
@@ -13,12 +14,15 @@ use crate::{
         program::{self, Policy},
     },
     protocol::rpc::{self, Accept, Refused},
+    stream::{Listener, Stream},
 };
 use layerfs_overlay::KernelMount;
 use layerfs_vfs::ports::mount::MountServices;
 use std::{
     io,
-    net::{Shutdown, SocketAddr, TcpListener, TcpStream},
+    net::{SocketAddr, TcpListener, TcpStream},
+    os::unix::net::{UnixListener, UnixStream},
+    path::PathBuf,
     sync::{
         atomic::{AtomicBool, AtomicU64, AtomicU8, Ordering},
         Arc, Mutex,
@@ -42,6 +46,8 @@ const PAUSE: Duration = Duration::from_millis(50);
 /// time that thread then has to end before the next wake.
 const WAKE: Duration = Duration::from_millis(100);
 const WAKE_PAUSE: Duration = Duration::from_millis(1);
+/// How long a stop tries to wake the local socket's accept thread.
+const LOCAL_WAKE: Duration = Duration::from_secs(1);
 
 /// What the export shows and allows. It has no `Debug`, which would print
 /// [`path`](Self::path).
@@ -195,7 +201,7 @@ struct Shared {
 /// One accepted connection.
 struct Connection {
     /// Its stream once more, to shut it down.
-    control: TcpStream,
+    control: Stream,
     thread: JoinHandle<()>,
     standing: Arc<Standing>,
 }
@@ -227,6 +233,13 @@ pub struct Server {
     /// gives its descriptor back to connect with, in a process that may have
     /// no other left.
     spare: Option<TcpListener>,
+    local: Option<Local>,
+}
+/// The export's second listener, a socket file only this server removes.
+struct Local {
+    path: PathBuf,
+    spare: UnixListener,
+    accept: JoinHandle<()>,
 }
 impl Server {
     /// Serves the engine mount `mount` over `services` on `listener`.
@@ -260,13 +273,33 @@ impl Server {
         let accepting = shared.clone();
         let accept = thread::Builder::new()
             .name("layerfs-nfs-accept".into())
-            .spawn(move || accept_loop(&listener, &accepting))?;
+            .spawn(move || accept_loop(&Listener::Tcp(listener), &accepting))?;
         Ok(Self {
             address,
             shared,
             accept: Some(accept),
             spare: Some(spare),
+            local: None,
         })
+    }
+    /// Serves the export on `listener` too, bound to a path; that file goes
+    /// when the server stops. Who may reach the socket is the caller's choice
+    /// of folder; MNT still asks for the export's path.
+    pub fn also_on(&mut self, listener: UnixListener) -> io::Result<()> {
+        let path = (listener.local_addr()?.as_pathname())
+            .ok_or_else(|| io::Error::new(io::ErrorKind::InvalidInput, "unnamed socket"))?
+            .to_owned();
+        let spare = listener.try_clone()?;
+        let accepting = self.shared.clone();
+        let accept = thread::Builder::new()
+            .name("layerfs-nfs-accept-local".into())
+            .spawn(move || accept_loop(&Listener::Local(listener), &accepting))?;
+        self.local = Some(Local {
+            path,
+            spare,
+            accept,
+        });
+        Ok(())
     }
     pub fn local_addr(&self) -> SocketAddr {
         self.address
@@ -359,6 +392,27 @@ impl Server {
             thread::sleep(WAKE_PAUSE);
         }
         drop(accept.join());
+        if let Some(Local {
+            path,
+            spare,
+            accept,
+        }) = self.local.take()
+        {
+            drop(spare.set_nonblocking(true));
+            drop(spare);
+            // Something may have removed the socket file, and then no connect
+            // reaches the thread: it stays parked, holding nothing of the
+            // kernel, rather than keep this stop waiting.
+            let until = Instant::now() + LOCAL_WAKE;
+            while !accept.is_finished() && Instant::now() < until {
+                drop(UnixStream::connect(&path));
+                thread::sleep(WAKE_PAUSE);
+            }
+            if accept.is_finished() {
+                drop(accept.join());
+            }
+            drop(std::fs::remove_file(path));
+        }
         self.shared.exited.store(true, Ordering::Release);
         let connections = std::mem::take(
             &mut *self
@@ -368,7 +422,7 @@ impl Server {
                 .unwrap_or_else(|poison| poison.into_inner()),
         );
         for connection in &connections {
-            drop(connection.control.shutdown(Shutdown::Both));
+            drop(connection.control.shutdown());
         }
         for connection in connections {
             drop(connection.thread.join());
@@ -382,8 +436,9 @@ impl Drop for Server {
         self.shutdown();
     }
 }
-fn accept_loop(listener: &TcpListener, shared: &Arc<Shared>) {
-    for stream in listener.incoming() {
+fn accept_loop(listener: &Listener, shared: &Arc<Shared>) {
+    loop {
+        let stream = listener.accept();
         if shared.stopping.load(Ordering::Acquire) {
             shared.exited.store(true, Ordering::Release);
             return;
@@ -407,7 +462,6 @@ fn accept_loop(listener: &TcpListener, shared: &Arc<Shared>) {
             thread::sleep(PAUSE);
             continue;
         };
-        drop(stream.set_nodelay(true));
         let serving = shared.clone();
         let standing = Arc::<Standing>::default();
         let own = standing.clone();
@@ -435,7 +489,7 @@ fn give_way(connections: &mut Vec<Connection>) -> bool {
     let Connection {
         control, thread, ..
     } = connections.remove(at);
-    drop(control.shutdown(Shutdown::Both));
+    drop(control.shutdown());
     drop(thread.join());
     true
 }
@@ -456,7 +510,7 @@ fn names_export(shared: &Shared, record: &[u8]) -> bool {
         _ => false,
     }
 }
-fn connection(mut stream: TcpStream, shared: &Shared, standing: &Standing) {
+fn connection(mut stream: Stream, shared: &Shared, standing: &Standing) {
     let mut records = rpc::Records::new();
     let mut named = false;
     while let Ok(Some(record)) = records.read(&mut stream) {

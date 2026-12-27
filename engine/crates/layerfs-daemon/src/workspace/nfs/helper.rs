@@ -50,8 +50,10 @@ impl Helper {
     }
     fn command(&self, address: &Address, directory: &str) -> Option<Command> {
         let port = address.port.to_string();
+        let socket = address.socket.as_deref().unwrap_or_default();
         let mut words = self.0.iter().map(|word| {
             word.replace("{port}", &port)
+                .replace("{socket}", socket)
                 .replace("{export}", &address.path)
                 .replace("{dir}", directory)
         });
@@ -67,12 +69,21 @@ impl Helper {
 pub(super) struct Address {
     port: u16,
     path: String,
+    socket: Option<String>,
 }
 impl Address {
+    /// The same export at its local socket, for `{socket}`.
+    pub fn at(self, socket: String) -> Self {
+        Self {
+            socket: Some(socket),
+            ..self
+        }
+    }
     pub fn of(server: &Server) -> Self {
         Self {
             port: server.local_addr().port(),
             path: server.path().to_owned(),
+            socket: None,
         }
     }
 }

@@ -1,7 +1,9 @@
 //! Kernel serving assembly over the daemon's one Store and one overlay owner.
 use crate::{
     store::Store,
-    workspace::{ExportServing, ExportServingConfig, Helper, KernelServing, Mounter, Service},
+    workspace::{
+        ExportServing, ExportServingConfig, Helper, KernelServing, LocalMount, Mounter, Service,
+    },
     Owner,
 };
 use layerfs_protocol::provision::daemon_setup::DaemonSetup;
@@ -81,7 +83,9 @@ pub(super) fn assemble_export(setup: &DaemonSetup) -> std::io::Result<Option<Arc
             .ok()
             .and_then(|line| Helper::words(&line))
     };
-    if let Some(mount) = helper(NFS_MOUNT) {
+    let chosen = helper(NFS_MOUNT);
+    let by_default = chosen.is_none();
+    if let Some(mount) = chosen {
         mounter.mount = mount;
     }
     if let Some(unmount) = helper(NFS_UNMOUNT) {
@@ -105,6 +109,8 @@ pub(super) fn assemble_export(setup: &DaemonSetup) -> std::io::Result<Option<Arc
     config.spill_root = own
         .ok_or_else(|| std::io::Error::new(std::io::ErrorKind::InvalidInput, "Overlay parent"))?
         .join(SPILL);
+    // A mount line of the caller's own is the whole choice.
+    config.local = (by_default.then(|| LocalMount::host(&config.spill_root))).flatten();
     let serving = ExportServing::start(config);
     // Only this daemon's own leftovers go; another daemon's mounts under a
     // shared mount home are never touched.

@@ -37,6 +37,7 @@ The daemon starts it and has the host's own NFS client mount it.
 | `Server::start` | Starts the accept thread; one connection serves one call at a time, in arrival order | [`server.rs`](../../../../engine/crates/layerfs-nfs/src/server.rs) |
 | `ExportConfig` | `path` (what MNT accepts: [Who can reach an export](#who-can-reach-an-export)), `uid`/`gid` shown on every inode, `read_only`, `refuse_apple_double`, `lookups_held`, `companion_spill_dir`, `companion_resident_bytes`, `companions_held`; `writable(path, uid, gid)` is the default. It has no `Debug`, which would print the path | [`server.rs`](../../../../engine/crates/layerfs-nfs/src/server.rs) |
 | `Server::stop` | Stop accepting, shut down and join every connection, then `Kernel::release`: descriptors first, then lookup references. The engine mount stays with the caller. The accept thread is woken by a connection of the export's own, for which it keeps one spare descriptor; the wake is repeated until that thread has ended, so a connect that fails for a moment does not leave the stop waiting | [`server.rs`](../../../../engine/crates/layerfs-nfs/src/server.rs) |
+| `Server::also_on` | Serves the same export on a named socket file too, with its own accept thread (`layerfs-nfs-accept-local`). The server removes the file when it stops. If something else removed it first, that thread cannot be woken: the stop waits 1 s and leaves it parked | [`server.rs`](../../../../engine/crates/layerfs-nfs/src/server.rs), [`stream.rs`](../../../../engine/crates/layerfs-nfs/src/stream.rs) |
 | `CONNECTIONS_HELD` | 16 connections at once, counted after the ended ones are forgotten. With all of them taken, a new one takes the place of the oldest that has not named the export: sent MNT or UMNT of its path, or an NFS call on a handle of it. When every one has, the new one is closed as soon as it is accepted, with no thread. The host's client keeps one for NFS, opens a short one for MNT and UMNT, and may leave an old one behind for a moment when it reconnects. When an accept or the copy of a connection's descriptor fails (the process is out of descriptors), the ended connections are forgotten too, and the next accept waits 50 ms | `accept_loop` in [`server.rs`](../../../../engine/crates/layerfs-nfs/src/server.rs) |
 | `Kernel` | What a FUSE kernel would hold for a stateless client: one lookup reference per handed-out serial, implicit file and directory descriptors with the facts last published through them, a parent index for `..` | [`references.rs`](../../../../engine/crates/layerfs-nfs/src/kernel/references.rs) |
 | Verifier | One WRITE/COMMIT verifier per export, from the clock and process id under a random key | [`server.rs`](../../../../engine/crates/layerfs-nfs/src/server.rs) |
@@ -396,7 +397,10 @@ or container, where the environment is passed differently.
 
 ```text
  Attach:       draw path X = /<32 hex>; bind 127.0.0.1:0 -> Server::start -> port P
-               helper mount_nfs -o vers=3,tcp,port=P,mountport=P,... 127.0.0.1:X <dir>
+               macOS: socket file S -> Server::also_on(S)
+                 helper mount_nfs -o proto=ticotsord,port=S,mountport=S,... <S>:X <dir>
+               no S, or that helper failed, or not macOS:
+                 helper mount_nfs -o tcp,port=P,mountport=P,vers=3,... 127.0.0.1:X <dir>
                client MOUNT MNT X -> root handle, AUTH_UNIX
                read host mount table once -> tracked: is <dir> listed?
  Commit:       flush helper (else the export volume's own flush: sync_volume_np
@@ -428,9 +432,33 @@ or container, where the environment is passed differently.
 | 1 `MNT` | The export's path (trailing slashes ignored): `MNT3_OK`, root handle, `AUTH_UNIX`; else `MNT3ERR_NOENT` |
 | 2 `DUMP`, 5 `EXPORT`; 3 `UMNT` | Empty list; success |
 
-The client mounts `127.0.0.1:{export}` with the options of the daemon's
-`Mounter::host`. macOS:
-`vers=3,tcp,port={port},mountport={port},locallocks,nfc,noatime,actimeo=60,rsize=262144,wsize=262144,soft,intr,dumbtimer,timeo=300,retrans=6,mutejukebox,nobrowse`
+### The macOS socket mount
+
+On macOS the daemon first mounts over a socket file
+([`local.rs`](../../../../engine/crates/layerfs-daemon/src/workspace/nfs/local.rs)).
+The client sends the same calls; a round trip costs less than over loopback
+TCP. Creating a 4 KB file takes about 12 calls, one after another.
+
+| Rule | Value |
+| --- | --- |
+| Socket file | `<user cache folder>/layerfs-nfs/<16 hex of this daemon's folder>/<8 random hex>`, the cache folder as `getconf DARWIN_USER_CACHE_DIR` answers it |
+| Who can reach it | The folders are made at mode 0700. A folder that is a link, is another user's, or lets others in is not used. MNT still asks for the export's path |
+| Length | At most 103 bytes (`sun_path`), and no `,`, `<`, `>` or space, which `mount_nfs` would read as its own |
+| Fallback | No socket, or a socket mount helper that failed: the TCP helper runs, once, and the daemon's standard error says `LAYERFS_NFS_LOCAL using TCP: ...`. A helper that ran out of time is not followed by TCP: its mount may still land |
+| Leftovers | The daemon empties its own folder when it starts |
+| A `LAYERFS_NFS_MOUNT` override | Used alone; no socket is made |
+
+The export always listens on TCP as well, and the ready receipt's `mount_id`
+stays that port. When the daemon is killed, a mount behaves as over TCP: the
+first call fails after about 7 s, later ones at once, and `umount` works
+(macOS 27.3).
+
+### Mount options
+
+The TCP mount is `127.0.0.1:{export}` with the options of the daemon's
+`Mounter::host`. macOS, the socket mount included, with `port` and `mountport`
+naming the port or the socket:
+`tcp,port={port},mountport={port},vers=3,locallocks,nfc,noatime,actimeo=60,rsize=262144,wsize=262144,soft,intr,dumbtimer,timeo=300,retrans=6,mutejukebox,nobrowse`
 (`rsize`/`wsize` are `TRANSFER_WINDOW`); elsewhere
 `vers=3,proto=tcp,port={port},mountport={port},mountproto=tcp,nolock,actimeo=60`
 ([`export.rs`](../../../../engine/crates/layerfs-daemon/src/workspace/nfs/export.rs)).
@@ -440,7 +468,8 @@ Forced teardown on this route is in
 
 ### Who can reach an export
 
-The export listens on `127.0.0.1`. Its path is what admits a client:
+The export listens on `127.0.0.1`, and on macOS on a socket only its user can
+reach. Its path is what admits a client on either:
 
 | Rule | Source |
 | --- | --- |

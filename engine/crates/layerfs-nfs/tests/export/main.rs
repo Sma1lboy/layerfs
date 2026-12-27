@@ -7,6 +7,7 @@ mod cookies;
 mod daemon;
 mod held_write;
 mod inode;
+mod local_socket;
 mod mounter;
 mod protocol;
 mod read_only;

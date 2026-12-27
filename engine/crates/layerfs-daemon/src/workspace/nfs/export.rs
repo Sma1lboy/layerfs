@@ -61,6 +61,7 @@ use std::{
 /// receipt, the mount options and FSINFO cannot drift apart.
 const WINDOW: u32 = layerfs_nfs::TRANSFER_WINDOW;
 pub use super::helper::{Helper, HELPER_WAIT, REAP_WAIT};
+pub use super::local::LocalMount;
 
 /// Stale inodes one install refreshes through the mount point at most.
 pub const REFRESHED: usize = 4096;
@@ -123,9 +124,7 @@ impl Mounter {
         if cfg!(target_os = "macos") {
             // `rsize`/`wsize` ask for the window FSINFO declares; the client
             // clamps to the smaller of the two.
-            let options = format!(
-                "vers=3,tcp,port={{port}},mountport={{port}},locallocks,nfc,noatime,actimeo=60,rsize={WINDOW},wsize={WINDOW},soft,intr,dumbtimer,timeo=300,retrans=6,mutejukebox,nobrowse"
-            );
+            let options = format!("tcp,port={{port}},mountport={{port}},{}", macos_options());
             Self {
                 mount: helper(&[
                     "/sbin/mount_nfs",
@@ -156,6 +155,12 @@ impl Mounter {
         }
     }
 }
+/// What every macOS mount asks for, over TCP or a local socket.
+pub(super) fn macos_options() -> String {
+    format!(
+        "vers=3,locallocks,nfc,noatime,actimeo=60,rsize={WINDOW},wsize={WINDOW},soft,intr,dumbtimer,timeo=300,retrans=6,mutejukebox,nobrowse"
+    )
+}
 /// Declared NFS serving inputs, assembled once by the application.
 #[derive(Clone, Debug)]
 pub struct ExportServingConfig {
@@ -167,6 +172,9 @@ pub struct ExportServingConfig {
     /// Address each export listens on, port chosen by the system.
     pub listen: IpAddr,
     pub mounter: Mounter,
+    /// Mounts over a socket file first; `mounter.mount` is used when the
+    /// socket cannot be made or its mount failed. None: `mounter.mount` alone.
+    pub local: Option<LocalMount>,
     /// Runs the export volume's own flush for a `Drain` and a normal unmount
     /// when `mounter.flush` is absent, under `helper_wait`; in the daemon's
     /// own process, with no limit, when this or its program file is absent.
@@ -201,6 +209,7 @@ impl ExportServingConfig {
             command_gid,
             listen: IpAddr::V4(Ipv4Addr::LOCALHOST),
             mounter,
+            local: None,
             write_back: None,
             refuse_apple_double: true,
             lookups_held: layerfs_nfs::kernel::LOOKUPS_HELD,
@@ -261,6 +270,10 @@ impl ExportServing {
     /// launcher, which recorded them.
     pub fn reclaim(&self) -> Vec<String> {
         let spill = self.spill_root();
+        // A daemon that was killed left its socket files; nothing answers them.
+        if let Some(local) = &self.config.local {
+            drop(std::fs::remove_dir_all(&local.folder));
+        }
         match std::fs::remove_dir_all(spill) {
             Ok(()) => vec![format!("removed leftovers under {}", spill.display())],
             Err(_) => Vec::new(),
@@ -495,7 +508,7 @@ impl Service {
                 },
             )
         });
-        let server = match started {
+        let mut server = match started {
             Ok(server) => server,
             Err(error) => {
                 remove(&directory);
@@ -508,7 +521,14 @@ impl Service {
             }
         };
         let port = server.local_addr().port();
-        match (serving.helpers).run(&config.mounter.mount, &Address::of(&server), &text) {
+        let ran = match (config.local.as_ref())
+            .and_then(|local| local.mount(&mut server, &serving.helpers, &text))
+        {
+            // Mounted, or not known: a second mount could stack on the first.
+            Some(ran @ (Ran::Done | Ran::Interrupted(..))) => ran,
+            _ => (serving.helpers).run(&config.mounter.mount, &Address::of(&server), &text),
+        };
+        match ran {
             Ran::Done => {}
             Ran::Interrupted(detail, _) => {
                 // The mount helper may have reached the kernel before its
