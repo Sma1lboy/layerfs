@@ -10,6 +10,7 @@ mod inode;
 mod local_socket;
 mod mounter;
 mod protocol;
+mod provenance;
 mod read_only;
 mod refresh;
 #[allow(dead_code)]

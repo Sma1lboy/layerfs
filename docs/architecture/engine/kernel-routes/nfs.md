@@ -249,6 +249,21 @@ only a name the view does not hold uses the companions.
 | EXCLUSIVE CREATE of a `._` name the view lacks | A new companion remembers its verifier in `Table::verifiers` under `(directory, name)` as for an ordinary CREATE (bounded by `VERIFIERS_HELD`); a retransmission with the same verifier returns that companion unchanged while the name still reaches it, while GUARDED or a different verifier answers `NFS3ERR_EXIST` |
 | A companion whose name the view gains later (an install, another route) | The real file answers that name; the companion is unreachable by it and goes with the export or orphan reclamation |
 
+`skip_provenance` (off; `LAYERFS_NFS_SKIP_PROVENANCE=1` in the daemon's own
+environment, which `macos-host` starts empty) refuses the companion macOS
+makes to tag a new file with `com.apple.provenance`
+([`provenance.rs`](../../../../engine/crates/layerfs-nfs/src/apple_double/provenance.rs)).
+The tag is written inside the open(2) that creates the file and costs about
+half of its calls. NFSv3 does not say which attribute a `._` file is for, the
+credentials are the user's, and refusing it at the WRITE that shows its
+content is slower than keeping it, so the export guesses: it refuses the first
+two `._` CREATEs within 1 s of a file's own CREATE.
+
+| With `skip_provenance` | Result |
+| --- | --- |
+| A process macOS tags (what an installed application started) | New files have no `com.apple.provenance`; every attribute the process sets is kept |
+| A process macOS does not tag that sets an attribute on a file it just made | The call fails with `EPERM` and the attribute, `com.apple.quarantine` included, is lost. launchd's own children are not tagged; Finder and Safari were not tested |
+
 | Bound | Value | Over the bound | Source |
 | --- | --- | --- | --- |
 | `HELD` | 65,536 slotted companion entries | `Companions::admits` decides the bound in one place, before anything is committed: CREATE, and a WRITE, SETATTR or RENAME that needs a new slot, first reclaim the orphan slotted companions outside the companion lock, once, and then answer the whole operation `NFS3ERR_NOSPC` with the body, its length and its name as they were (CREATE also increments `names_refused` and logs at most once per 60 s per export). A call whose commit needs I/O in between (`Companions::reserve`) holds the slot from the decision, so the bound holds when calls race for the last one | [`companions.rs`](../../../../engine/crates/layerfs-nfs/src/apple_double/companions.rs) |

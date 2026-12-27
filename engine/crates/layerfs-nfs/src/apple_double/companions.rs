@@ -67,6 +67,7 @@
 use crate::{
     apple_double::{
         codec::Image,
+        provenance::NewFiles,
         spill::{now, unlink_paths, Edit},
         trace::{self, Route as Trace},
     },
@@ -233,6 +234,7 @@ pub(crate) struct Companions {
     pub(crate) spill_dir: Option<PathBuf>,
     pub(crate) resident_budget: usize,
     pub(crate) held_limit: usize,
+    pub(crate) new_files: NewFiles,
     last_refusal_log: Option<Instant>,
 }
 impl Default for Companions {
@@ -251,6 +253,7 @@ impl Default for Companions {
             spill_dir: None,
             resident_budget: RESIDENT_BYTES,
             held_limit: HELD,
+            new_files: NewFiles::default(),
             last_refusal_log: None,
         }
     }

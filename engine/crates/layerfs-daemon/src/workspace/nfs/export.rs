@@ -181,6 +181,8 @@ pub struct ExportServingConfig {
     pub write_back: Option<Helper>,
     /// Refuse creating macOS AppleDouble `._*` names.
     pub refuse_apple_double: bool,
+    /// See `layerfs_nfs::ExportConfig::skip_provenance`.
+    pub skip_provenance: bool,
     /// Lookup references one export keeps before collecting.
     pub lookups_held: usize,
     /// How long one client helper may run before it is killed and reported
@@ -212,6 +214,7 @@ impl ExportServingConfig {
             local: None,
             write_back: None,
             refuse_apple_double: true,
+            skip_provenance: false,
             lookups_held: layerfs_nfs::kernel::LOOKUPS_HELD,
             helper_wait: HELPER_WAIT,
             reap_wait: REAP_WAIT,
@@ -502,6 +505,7 @@ impl Service {
                 mount,
                 ExportConfig {
                     refuse_apple_double: config.refuse_apple_double,
+                    skip_provenance: config.skip_provenance,
                     lookups_held: config.lookups_held,
                     companion_spill_dir: Some(serving.companion_spill_dir(token)),
                     ..ExportConfig::writable(path, config.command_uid, config.command_gid)

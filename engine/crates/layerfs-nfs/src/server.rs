@@ -66,6 +66,9 @@ pub struct ExportConfig {
     /// file lives in the export's memory, any other kind is refused (see
     /// [`crate::apple_double`]).
     pub refuse_apple_double: bool,
+    /// Refuse the `._` file macOS makes for `com.apple.provenance`, by a guess
+    /// that can cost another attribute (see [`crate::apple_double::provenance`]).
+    pub skip_provenance: bool,
     /// Lookup references kept before the least recently used are collected
     /// (see [`crate::kernel`]); [`crate::kernel::LOOKUPS_HELD`] by default.
     pub lookups_held: usize,
@@ -95,6 +98,7 @@ impl ExportConfig {
             gid,
             read_only: false,
             refuse_apple_double: true,
+            skip_provenance: false,
             lookups_held: crate::kernel::LOOKUPS_HELD,
             cookies_held: crate::kernel::COOKIES_HELD,
             companion_spill_dir: None,
@@ -253,6 +257,7 @@ impl Server {
         let spare = listener.try_clone()?;
         let kernel = Kernel::new(services, mount, config.uid, config.gid)
             .refusing_apple_double(config.refuse_apple_double)
+            .skipping_provenance(config.skip_provenance)
             .holding(config.lookups_held)
             .holding_cookies(config.cookies_held);
         kernel.configure_companions(

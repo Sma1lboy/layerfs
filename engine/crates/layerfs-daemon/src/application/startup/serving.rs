@@ -17,6 +17,9 @@ pub const NFS_MOUNT: &str = "LAYERFS_NFS_MOUNT";
 pub const NFS_UNMOUNT: &str = "LAYERFS_NFS_UNMOUNT";
 pub const NFS_FORCE: &str = "LAYERFS_NFS_FORCE";
 pub const NFS_FLUSH: &str = "LAYERFS_NFS_FLUSH";
+/// `1` creates files faster on macOS and can lose an attribute set right after
+/// a file is made (`layerfs_nfs::ExportConfig::skip_provenance`).
+pub const NFS_SKIP_PROVENANCE: &str = "LAYERFS_NFS_SKIP_PROVENANCE";
 /// The NFS companions' scratch folder in the daemon's own directory.
 pub const SPILL: &str = "appledouble";
 
@@ -102,6 +105,7 @@ pub(super) fn assemble_export(setup: &DaemonSetup) -> std::io::Result<Option<Arc
         mounter,
     );
     config.write_back = write_back();
+    config.skip_provenance = std::env::var_os(NFS_SKIP_PROVENANCE).is_some_and(|on| on == "1");
     // The companions' scratch lives in the daemon's own directory, which
     // holds the Overlay's, beside `fusectl` on the FUSE route (D5): the
     // mount home may be shared with other daemons.

@@ -265,6 +265,8 @@ pub struct Kernel {
     /// file lives in the export alone (see [`crate::apple_double`]), any
     /// other kind is refused.
     pub(super) refuse_apple_double: bool,
+    /// See [`crate::apple_double::provenance`].
+    pub(crate) skip_provenance: bool,
     /// The AppleDouble companions held in memory.
     pub(crate) companions: Mutex<crate::apple_double::companions::Companions>,
     /// Lookup references kept before the least recently used are collected.
@@ -302,6 +304,7 @@ impl Kernel {
             requests: AtomicU64::new(1),
             retained: Mutex::default(),
             refuse_apple_double: false,
+            skip_provenance: false,
             companions: Mutex::default(),
             lookups_held: LOOKUPS_HELD,
             cookies_held: COOKIES_HELD,
@@ -316,6 +319,10 @@ impl Kernel {
     /// Whether creating `._*` names is refused (see [`crate::kernel::names`]).
     pub fn refusing_apple_double(mut self, refuse: bool) -> Self {
         self.refuse_apple_double = refuse;
+        self
+    }
+    pub fn skipping_provenance(mut self, skip: bool) -> Self {
+        self.skip_provenance = skip;
         self
     }
     pub fn refuses_apple_double(&self) -> bool {

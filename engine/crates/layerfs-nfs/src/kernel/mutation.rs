@@ -291,6 +291,7 @@ impl Kernel {
         // ordinary one (UNCHECKED opens it, GUARDED and EXCLUSIVE find it
         // taken) and never makes a companion that would shadow it.
         let checked = match self.kept_name(parent, name)? {
+            Kept::Companion if self.provenance_refused(parent, name) => return Err(Status::Access),
             Kept::Companion => return self.companion_create(parent, name, how, tickets),
             Kept::Workspace => PathName::from_bytes(name).map_err(|_| Status::Inval)?,
             Kept::Ordinary => self.checked(name, true)?,
@@ -356,6 +357,7 @@ impl Kernel {
         };
         self.entry_taken(&stat, parent, name);
         self.name_added(parent, name);
+        self.provenance_expected(parent, name);
         if let Some(file) = file {
             self.file_taken(stat.serial, file.owner_id(), &stat, true);
         }
