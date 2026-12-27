@@ -1,0 +1,45 @@
+{"op": "git clone (10k files)", "s": 7.66, "load": 3.2, "target": "off", "round": 0}
+{"op": "git status 1st", "s": 0.27, "load": 3.2, "target": "off", "round": 0}
+{"op": "git status hot", "s": 0.15, "load": 3.2, "target": "off", "round": 0}
+{"op": "bun install (104k)", "s": 40.51, "load": 6.2, "target": "off", "round": 0}
+{"op": "git status after", "s": 0.39, "load": 6.2, "target": "off", "round": 0}
+{"op": "git clone (10k files)", "s": 7.16, "load": 5.4, "target": "new", "round": 0}
+{"op": "git status 1st", "s": 0.14, "load": 5.4, "target": "new", "round": 0}
+{"op": "git status hot", "s": 0.07, "load": 5.4, "target": "new", "round": 0}
+{"op": "bun install (104k)", "s": 36.75, "load": 8.3, "target": "new", "round": 0}
+{"op": "git status after", "s": 0.28, "load": 8.3, "target": "new", "round": 0}
+{"op": "git clone (10k files)", "s": 5.9, "load": 7.6, "target": "skip", "round": 0}
+{"op": "git status 1st", "s": 0.43, "load": 7.6, "target": "skip", "round": 0}
+{"op": "git status hot", "s": 0.06, "load": 7.6, "target": "skip", "round": 0}
+{"op": "bun install (104k)", "s": 34.03, "load": 7.3, "target": "skip", "round": 0}
+{"op": "git status after", "s": 0.25, "load": 7.3, "target": "skip", "round": 0}
+{"op": "git clone (10k files)", "s": 7.36, "load": 6.7, "target": "new", "round": 1}
+{"op": "git status 1st", "s": 0.26, "load": 6.7, "target": "new", "round": 1}
+{"op": "git status hot", "s": 0.16, "load": 6.7, "target": "new", "round": 1}
+{"op": "bun install (104k)", "s": 43.02, "load": 8.7, "target": "new", "round": 1}
+{"op": "git status after", "s": 0.46, "load": 8.7, "target": "new", "round": 1}
+{"op": "git clone (10k files)", "s": 5.7, "load": 8.2, "target": "skip", "round": 1}
+{"op": "git status 1st", "s": 0.17, "load": 8.2, "target": "skip", "round": 1}
+{"op": "git status hot", "s": 0.09, "load": 8.2, "target": "skip", "round": 1}
+{"op": "bun install (104k)", "s": 42.2, "load": 8.2, "target": "skip", "round": 1}
+{"op": "git status after", "s": 0.37, "load": 8.2, "target": "skip", "round": 1}
+{"op": "git clone (10k files)", "s": 10.1, "load": 7.7, "target": "off", "round": 1}
+{"op": "git status 1st", "s": 0.29, "load": 7.7, "target": "off", "round": 1}
+{"op": "git status hot", "s": 0.17, "load": 7.7, "target": "off", "round": 1}
+{"op": "bun install (104k)", "s": 54.42, "load": 8.4, "target": "off", "round": 1}
+{"op": "git status after", "s": 0.48, "load": 8.4, "target": "off", "round": 1}
+{"op": "git clone (10k files)", "s": 6.52, "load": 7.9, "target": "skip", "round": 2}
+{"op": "git status 1st", "s": 0.44, "load": 7.9, "target": "skip", "round": 2}
+{"op": "git status hot", "s": 0.07, "load": 7.9, "target": "skip", "round": 2}
+{"op": "bun install (104k)", "s": 45.43, "load": 9.3, "target": "skip", "round": 2}
+{"op": "git status after", "s": 0.31, "load": 9.3, "target": "skip", "round": 2}
+{"op": "git clone (10k files)", "s": 9.52, "load": 8.7, "target": "off", "round": 2}
+{"op": "git status 1st", "s": 0.19, "load": 8.7, "target": "off", "round": 2}
+{"op": "git status hot", "s": 0.08, "load": 8.7, "target": "off", "round": 2}
+{"op": "bun install (104k)", "s": 62.82, "load": 10.6, "target": "off", "round": 2}
+{"op": "git status after", "s": 0.43, "load": 10.6, "target": "off", "round": 2}
+{"op": "git clone (10k files)", "s": 9.36, "load": 9.5, "target": "new", "round": 2}
+{"op": "git status 1st", "s": 0.27, "load": 9.5, "target": "new", "round": 2}
+{"op": "git status hot", "s": 0.17, "load": 9.5, "target": "new", "round": 2}
+{"op": "bun install (104k)", "s": 55.08, "load": 9.8, "target": "new", "round": 2}
+{"op": "git status after", "s": 1.02, "load": 9.8, "target": "new", "round": 2}

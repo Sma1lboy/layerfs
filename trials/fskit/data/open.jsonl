@@ -1,0 +1,21 @@
+{"side": "layerfs-import", "import": 48.47, "disk_mb": 6055, "root_mb": 5768}
+{"side": "worktree", "i": 1, "ready": 2.83, "worktree add": 1.39, "clone deps": 1.44, "first git status": 0.08, "bun loads 2 deps": 0.07, "disk_mb": 215, "load": 2.6}
+{"side": "layerfs", "i": 1, "ready": 1.55, "fork": 0.35, "mount": 0.67, "git fetch": 0.15, "git checkout": 0.18, "commit": 0.2, "first git status": 0.13, "bun loads 2 deps": 0.11, "disk_mb": 1, "root_mb": 1, "load": 2.5}
+{"side": "layerfs", "i": 2, "ready": 0.94, "fork": 0.2, "mount": 0.26, "git fetch": 0.11, "git checkout": 0.16, "commit": 0.21, "first git status": 0.12, "bun loads 2 deps": 0.08, "disk_mb": 1, "root_mb": 1, "load": 3.5}
+{"side": "worktree", "i": 2, "ready": 2.87, "worktree add": 1.43, "clone deps": 1.44, "first git status": 0.1, "bun loads 2 deps": 0.08, "disk_mb": 213, "load": 3.0}
+{"side": "worktree", "i": 3, "ready": 2.88, "worktree add": 1.43, "clone deps": 1.45, "first git status": 0.33, "bun loads 2 deps": 0.08, "disk_mb": 213, "load": 2.8}
+{"side": "layerfs", "i": 3, "ready": 0.69, "fork": 0.02, "mount": 0.27, "git fetch": 0.09, "git checkout": 0.11, "commit": 0.2, "first git status": 0.13, "bun loads 2 deps": 0.08, "disk_mb": 0, "root_mb": 1, "load": 2.6}
+{"side": "layerfs", "i": 4, "ready": 0.68, "fork": 0.02, "mount": 0.26, "git fetch": 0.08, "git checkout": 0.11, "commit": 0.21, "first git status": 0.12, "bun loads 2 deps": 0.08, "disk_mb": 1, "root_mb": 1, "load": 2.5}
+{"side": "worktree", "i": 4, "ready": 2.87, "worktree add": 1.44, "clone deps": 1.43, "first git status": 0.09, "bun loads 2 deps": 0.08, "disk_mb": 213, "load": 2.2}
+{"side": "worktree", "i": 5, "ready": 2.91, "worktree add": 1.44, "clone deps": 1.47, "first git status": 0.23, "bun loads 2 deps": 0.07, "disk_mb": 212, "load": 2.5}
+{"side": "layerfs", "i": 5, "ready": 0.7, "fork": 0.02, "mount": 0.28, "git fetch": 0.09, "git checkout": 0.11, "commit": 0.2, "first git status": 0.12, "bun loads 2 deps": 0.08, "disk_mb": 1, "root_mb": 1, "load": 3.0}
+{"side": "layerfs", "i": 6, "ready": 0.66, "fork": 0.02, "mount": 0.25, "git fetch": 0.08, "git checkout": 0.11, "commit": 0.2, "first git status": 0.13, "bun loads 2 deps": 0.09, "disk_mb": 1, "root_mb": 1, "load": 2.9}
+{"side": "worktree", "i": 6, "ready": 2.86, "worktree add": 1.44, "clone deps": 1.42, "first git status": 0.04, "bun loads 2 deps": 0.07, "disk_mb": 213, "load": 2.8}
+{"side": "worktree", "i": 7, "ready": 2.85, "worktree add": 1.41, "clone deps": 1.44, "first git status": 0.14, "bun loads 2 deps": 0.08, "disk_mb": 213, "load": 2.7}
+{"side": "layerfs", "i": 7, "ready": 0.68, "fork": 0.02, "mount": 0.27, "git fetch": 0.08, "git checkout": 0.11, "commit": 0.2, "first git status": 0.13, "bun loads 2 deps": 0.09, "disk_mb": 1, "root_mb": 1, "load": 2.6}
+{"side": "layerfs", "i": 8, "ready": 0.66, "fork": 0.01, "mount": 0.26, "git fetch": 0.08, "git checkout": 0.11, "commit": 0.2, "first git status": 0.12, "bun loads 2 deps": 0.08, "disk_mb": 0, "root_mb": 1, "load": 2.4}
+{"side": "worktree", "i": 8, "ready": 2.93, "worktree add": 1.44, "clone deps": 1.49, "first git status": 0.14, "bun loads 2 deps": 0.07, "disk_mb": 213, "load": 2.3}
+{"side": "worktree", "i": 9, "ready": 2.99, "worktree add": 1.51, "clone deps": 1.48, "first git status": 0.36, "bun loads 2 deps": 0.07, "disk_mb": 213, "load": 2.4}
+{"side": "layerfs", "i": 9, "ready": 0.69, "fork": 0.02, "mount": 0.27, "git fetch": 0.08, "git checkout": 0.11, "commit": 0.21, "first git status": 0.12, "bun loads 2 deps": 0.08, "disk_mb": -2, "root_mb": 1, "load": 2.2}
+{"side": "layerfs", "i": 10, "ready": 0.7, "fork": 0.02, "mount": 0.27, "git fetch": 0.08, "git checkout": 0.13, "commit": 0.2, "first git status": 0.13, "bun loads 2 deps": 0.08, "disk_mb": 1, "root_mb": 1, "load": 2.2}
+{"side": "worktree", "i": 10, "ready": 2.91, "worktree add": 1.46, "clone deps": 1.45, "first git status": 0.13, "bun loads 2 deps": 0.08, "disk_mb": 209, "load": 2.1}
